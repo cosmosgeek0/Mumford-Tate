@@ -1,5 +1,7 @@
 # Mumford–Tate
 
+**The global component character of exterior-cube monodromy.** The paper proposes a criterion for abelian tenfolds whose geometric endomorphism ring is the integers. It studies conductor restrictions and an application to everywhere-semistable tenfolds over fields of odd degree. Its passage from local diagram characters to a global character warrants independent review. [Read the PDF (15 pages)](mumford_tate_global_component_frobenius.pdf) · [LaTeX](mumford_tate_global_component_frobenius.tex).
+
 **Semistable restrictions on exterior-power monodromy.** Necessary conditions link the Raynaud quotient, the projected period lattice and the monodromy pairing under the stated exterior-power hypotheses. [Read the PDF (14 pages)](mumford_tate_semistable_exterior_power.pdf) · [LaTeX](mumford_tate_semistable_exterior_power.tex).
 
 **Raynaud uniformization and Clifford descent.** The argument for the exceptional tenfold is conditional on algebraicity of a specified embedded abelian subspace. It explains why identifying an abstract isomorphic representation is insufficient. [Read the PDF (16 pages)](mumford_tate_raynaud_clifford_descent.pdf) · [LaTeX](mumford_tate_raynaud_clifford_descent.tex).

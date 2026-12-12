@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{enumitem,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\GSp}{\operatorname{GSp}}\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\la}{\bigwedge}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\rk}{\operatorname{rank}}
+\DeclareMathOperator{\disc}{disc}\DeclareMathOperator{\im}{im}
+\title{The global component character of exterior-cube monodromy\\[3pt]\large Conductor obstructions and reduction criteria for abelian tenfolds}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A/K$ be an abelian tenfold over a number field with $\End(A_{\overline K})=\Z$. In the exceptional case of Pink's classification, its connected monodromy representation has exterior-cube type $A_5$. We retain the disconnected group and show that its component character is the restriction of a single imaginary quadratic diagram character of the compatible system. In particular $K^{\mathrm{conn}}=KE$ for an imaginary quadratic field $E$ independent of the coefficient prime. At any semistable place of positive toric rank this character is recovered both from the signed discriminant of the polarized monodromy form and, on the local decomposition group, from the orientation of the rational period lattice. We prove a conductor bound and an even-factor condition on the Frobenius polynomials at good places with nontrivial component character. At such places a crystalline adjoint calculation gives just four possible Newton polygons. A trace-divisibility argument gives the generic polygon and the densities over the original field. As an application, every everywhere-semistable abelian tenfold over a number field of odd degree with geometric endomorphism ring $\Z$ has full symplectic connected monodromy and satisfies the Mumford--Tate conjecture. More generally this follows if its nonsemistable conductor exponents are all less than six. These results do not descend the rational point-span envelope of a Raynaud extension; they give a different global obstruction, independent of the mixed-to-pure tensor descent problem.
+\end{abstract}
+\tableofcontents
+
+\section{Setting and main statements}\label{sec:setting}
+Let $A/K$ be an abelian variety of dimension ten over a number field. Fix a polarization and set
+\[
+ V_\ell=T_\ell A\otimes_{\Z_\ell}\Q_\ell,\qquad
+ G_\ell=\overline{\rho_\ell(G_K)}^{\,\mathrm{Zar}},\qquad H_\ell=G_\ell^\circ,
+\]
+where $G_K=\Gal(\overline K/K)$. The Tate module carries its alternating form with multiplier the cyclotomic character. We use the homological form for Galois representations and semistable lattices. In crystalline cohomology we use its dual and geometric Frobenius; the same characteristic polynomial with the usual Weil eigenvalues is obtained from arithmetic Frobenius on $V_\ell$. Denote that monic polynomial by $P_v(X)$ at a good place $v$, with $q_v=\#{k(v)}$ the residue field size. The logarithmic rank called $k_v$ in the preceding point-span work will only be used in Section~\ref{sec:limits}.
+
+Throughout assume
+\begin{equation}\label{eq:end}
+                    \End(A_{\overline K})=\Z.
+\end{equation}
+The starting classification, not a result of this note, is the following consequence of Pink \cite[Table 4.6, Theorems 5.10 and 5.13]{Pink}. There are exactly two possibilities for the geometrical connected groups of the compatible system:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $H_\ell=\GSp(V_\ell)$ for all $\ell$;
+\item for every $\ell$, over $\overline{\Q}_\ell$ the pair $(H_\ell,V_\ell)$ is the image of $\GL(U)$ on $\la^3 U$, $\dim U=6$.
+\end{enumerate}
+Indeed Faltings's theorem \cite{Faltings} gives absolute irreducibility of $H_\ell$. Pink's rational strong Mumford--Tate pair, valid on a density-one set of primes, has isotypic simple tensor factors; $20$ is not a nontrivial perfect power. The scalar center follows from absolute irreducibility and the infinite cyclotomic multiplier. The symplectic simple-factor list has only the standard $C_{10}$ and the middle exterior power of $A_5$ in dimension twenty. The exterior-cube formal character is unambiguous in Pink's classification (Section 4). The only ambiguity for the standard symplectic character in this dimension would be the standard orthogonal representation of type $D_{10}$; this is excluded by absolute irreducibility and the alternating pairing. Thus independence of formal character, together with the weak-pair classification at every prime, gives the asserted geometrical alternatives also at the remaining primes. In the first case the absolute Hodge theorem for abelian varieties \cite{Deligne} and the polarization give
+\[
+ \GSp(V_\ell)=H_\ell\subseteq \MT(A)_{\Q_\ell}\subseteq\GSp(V_\ell).
+\]
+Thus it suffices to rule out the second case, which we call the exterior-cube alternative. It includes both genuine smaller Mumford--Tate groups and the hypothetical exceptional arithmetic obstruction; the arguments below do not assume which Mumford--Tate group occurs.
+
+\begin{theorem}[Global component and conductor]\label{th:main}
+Suppose the exterior-cube alternative holds. There is an imaginary quadratic field $E/\Q$ such that:
+\begin{enumerate}[label=(\alph*),itemsep=3pt]
+\item the outer diagram character of $H_\ell^{\rm der}$ is the restriction of $\chi_E$ to $G_{\Q_\ell}$, for every $\ell$;
+\item the connectedness field is $K^{\rm conn}=KE$;
+\item for each finite place $v$, writing $a_v(A)$ for the Artin conductor exponent on a rational Tate module of coefficient characteristic different from the residue characteristic, one has
+\begin{equation}\label{eq:cond}
+                   a_v(A)\geq 6 a_v(\chi_E|_{G_K});
+\end{equation}
+\item at every place of semistable reduction, $KE/K$ is unramified. If $A$ has positive potential toric rank at $v$ and $\chi_E|_{G_K}$ is ramified there, then
+\begin{equation}\label{eq:strongcond}
+                   a_v(A)\geq 6 a_v(\chi_E|_{G_K})+5.
+\end{equation}
+\end{enumerate}
+Here a trivial restriction of a quadratic character is allowed (for instance when $E\subset K$).
+\end{theorem}
+
+\begin{theorem}[Semistable orientations]\label{th:boundary}
+Under the same hypothesis, suppose $A$ has positive toric rank at a bad semistable place $v$. Then the toric rank is six. Let $Q_v$ be the rational positive definite polarized monodromy pairing on the rank-six period lattice $Y_v$ of Raynaud uniformization (after a splitting extension if necessary). Then
+\begin{equation}\label{eq:disc}
+                    E=\Q\bigl(\sqrt{-\det Q_v}\bigr).
+\end{equation}
+The square class is independent of the rational basis, of the polarization scalar and of scaling the valuation after finite extension. Moreover, on the original decomposition group, acting on the rational period lattice with its possibly nonsplit descent, one has
+\begin{equation}\label{eq:orientation}
+                  \det(\sigma|Y_v\otimes\Q)=\chi_E(\sigma).
+\end{equation}
+In particular a split bad semistable place has trivial local component character. Formula~\eqref{eq:disc} also applies at a place made bad semistable after finite extension, with the pairing over that extension.
+\end{theorem}
+
+\begin{theorem}[Outer Frobenius test]\label{th:frob}
+Suppose the exterior-cube alternative holds and $v$ is a good place with $\chi_E(\Frob_v)=-1$. Then
+\begin{equation}\label{eq:gcd}
+               \deg\gcd(P_v(X),P_v(-X))\geq12.
+\end{equation}
+In the generic case that this gcd has degree twelve and $P_v$ is squarefree, it is $R_v(X^2)$ for a monic integral polynomial $R_v$ of degree six. The remaining monic factor $S_v(X)$ has degree eight. The reduction of $A$ is isogenous over $k(v)$ to a product of dimensions six and four with Frobenius polynomials $R_v(X^2)$ and $S_v(X)$, respectively. The generic case occurs at a relative density-one set of the outer good places, when such places exist.
+\end{theorem}
+
+\begin{theorem}[Outer Newton polygons and density]\label{th:newton}
+At each good place in Theorem~\ref{th:frob}, the multiset of Newton slopes of $A_v$ is one of
+\begin{equation}\label{eq:polygons}
+\begin{array}{c@{\qquad}l}
+\text{$p$-rank}&\text{slopes (exponents denote multiplicities)}\\[2pt]
+0 & (1/2)^{20}\\
+1 & 0^1,(1/3)^9,(2/3)^9,1^1\\
+2 & 0^2,(1/4)^4,(1/2)^8,(3/4)^4,1^2\\
+6 & 0^6,(1/2)^8,1^6.
+\end{array}
+\end{equation}
+If $E\not\subset K$, the last polygon occurs at a relative density-one set of the outer good places, and the ordinary places of $A/K$ have Dirichlet density $1/2$. The places with the last polygon also have density $1/2$. At a density-$1/2$ set of all good places the decomposition of Theorem~\ref{th:frob} has an ordinary four-dimensional factor and a six-dimensional factor of $p$-rank two with eight slopes equal to $1/2$. If $E\subset K$, the ordinary places have density one.
+\end{theorem}
+
+\begin{corollary}[Unconditional cases of Mumford--Tate]\label{cor:cases}
+Under \eqref{eq:end}, if $K$ contains no imaginary quadratic subfield (in particular if it has a real embedding) and $K^{\rm conn}=K$, then $H_\ell=\MT(A)_{\Q_\ell}=\GSp_{20,\Q_\ell}$ for all $\ell$. In particular, over any number field of odd degree this equality holds whenever $A$ is everywhere semistable, or more generally whenever all nonsemistable conductor exponents are less than six. For any $A/\Q$ satisfying \eqref{eq:end}, a finite candidate list for an exceptional field consists of the negative fundamental discriminants $D$ such that
+\begin{equation}\label{eq:finite}
+                  |D|^6\mid N_A,
+\end{equation}
+all primes dividing $D$ are nonsemistable, and the available signed monodromy discriminants, good-place even-factor tests and Newton polygons satisfy Theorems~\ref{th:boundary}--\ref{th:newton}. If this list is empty the full symplectic equality holds at every $\ell$.
+\end{corollary}
+
+\section{The normalizer and the global diagram character}\label{sec:diagram}
+We work first over an algebraically closed field $L$ of characteristic zero. Let $U$ have ordered basis $e_1,\ldots,e_6$, identify $\la^6 U$ with $L$, and give $V=\la^3 U$ its wedge pairing $\psi$. Write $\rho(B)=\la^3 B$ for $B\in\GL(U)$, $H=\rho(\GL(U))$. Its kernel on $\GL(U)$ is $\mu_3$ and the multiplier is $\det B$. For a triple $I$ write $e_I$ for the ordered wedge and $\epsilon_I$ for the sign in $e_I\wedge e_{I^c}=\epsilon_I e_1\wedge\cdots\wedge e_6$. Define
+\[
+                        S e_I=\epsilon_I e_{I^c}.
+\]
+Then $S^2=-1$, $S$ is symplectic, and the wedge pairing identity gives
+\begin{equation}\label{eq:star}
+           S\rho(B)S^{-1}=\det B\,\rho(B^{-t}).
+\end{equation}
+In fact the matrix of $\psi$ is $-S$ in the wedge basis and $\rho(B)^t\psi\rho(B)=(\det B)\psi$, which gives the same formula directly.
+
+\begin{lemma}[Normalizer]\label{le:normalizer}
+The normalizer of $H$ in $\GSp(V)$ is $H\sqcup HS$, and the quotient by $H$ identifies with the outer automorphism group of the root system $A_5$.
+\end{lemma}
+\begin{proof}
+Conjugation maps the normalizer to $\operatorname{Aut}(\mathfrak{sl}_6)$. All inner automorphisms are induced by $H$. Its centralizer on $V$ is the scalar group by Schur's lemma, and this group lies in $H$. Formula~\eqref{eq:star} implements the nontrivial outer automorphism, represented on $\mathfrak{sl}_6$ by negative transpose. The usual description of automorphisms of type $A_5$ now proves the assertion.
+\end{proof}
+
+It follows that each $G_\ell/H_\ell$ has order at most two. The component character, written $\eta:G_K\to\{\pm1\}$, is independent of $\ell$ by the theorem of Serre on the connectedness field (see \cite[Theorem 3.6]{Pink} and \cite{LP}). Its kernel fixes $K^{\rm conn}$. The Galois action on the based root datum of $H_\ell^{\rm der}$ has its own outer diagram character $\epsilon_\ell:G_{\Q_\ell}\to\{\pm1\}$. We compare the latter characters first, without assuming that the Mumford--Tate group is small.
+
+\begin{lemma}[A common imaginary diagram field]\label{le:diagram}
+There exists an imaginary quadratic field $E/\Q$ such that $\epsilon_\ell=\chi_E|_{G_{\Q_\ell}}$ for all rational primes $\ell$.
+\end{lemma}
+\begin{proof}
+Use a good place $w$ with Frobenius in $H_\ell$ and maximal connected Frobenius torus. Such places exist by Serre's maximal-torus theorem, applied over the connectedness field \cite[Theorem 3.7]{Pink}. They can be chosen above different rational primes. For example one may use places of the original field split in the connectedness field, since places of higher relative residue degree in the extension have density zero there. Strict compatibility of $P_w$ and independence of the rank imply maximality for every coefficient prime other than the residue characteristic of $w$.
+
+Here is the intrinsic root reconstruction in this particular representation. The twenty Weil eigenvalues $\lambda_I$ of $P_w$ are distinct: the characters on a maximal torus are distinct, and the powers of Frobenius are dense in the identity component of their generated torus. The group generated by the formal symbols of these eigenvalues, modulo relations whose corresponding multiplicative product is a root of unity, is the character lattice of that torus. This is a free abelian group with a natural $G_\Q$ action. The twenty formal weights are the $e_i+e_j+e_k$ in the character lattice of the quotient of the diagonal torus in $\GL_6$; here the $e_i$ denote the usual standard characters of the covering torus. Taking differences is independent of the finite central kernel.
+
+For a nonzero difference of two weights, let $r$ be the size of the positive support, also the size of the negative support. The ordered pairs giving the same difference are obtained by adjoining a common $(3-r)$-subset from the remaining $6-2r$ indices. Their number is therefore
+\[
+            \binom{6-2r}{3-r}=\begin{cases}6&r=1,\\2&r=2,\\1&r=3.\end{cases}
+\]
+In particular the differences of multiplicity six are exactly the roots $e_i-e_j$, and are intrinsic to the formal weights. The $G_\Q$ action preserves these roots. Its quotient in $\operatorname{Aut}(A_5)/W(A_5)$ is a quadratic character $\epsilon$. At any $\ell$ different from the residue characteristic of $w$, the local restriction equals the diagram action of $H_\ell$ because the same rational Frobenius torus is a maximal torus of $H_\ell$. This is the root-datum comparison underlying Pink's rational interpolation \cite[Section 6, particularly Proposition 6.15]{Pink}.
+
+To see that $\epsilon$ is nontrivial and odd, use complex conjugation on the algebraic Weil eigenvalues. It sends $\lambda$ to $q_w/\lambda$, so acts on the difference of any two weights by negation. The automorphism $-1$ of $A_5$ is not a Weyl group element (the Weyl group is $S_6$ on the sum-zero subspace). Hence $\epsilon$ is the character of an imaginary quadratic field $E$.
+
+A second maximal Frobenius torus at a place of different residue characteristic gives another global quadratic character. The two characters agree on all local decomposition groups outside at most the two residue primes, so Chebotarev makes them equal globally. Every coefficient prime is different from at least one of the two residue characteristics. This proves the assertion for all $\ell$.
+\end{proof}
+
+\section{Hodge--Tate equivariance identifies the component character}\label{sec:HT}
+The arithmetic action on the diagram need not be trivial just because the group has a rational form. The key is to use the actual Hodge--Tate cocharacter rather than a freely chosen weak Hodge cocharacter.
+
+\begin{lemma}[The two cocharacter classes]\label{le:classes}
+The cocharacters of $H$ whose weights on $\la^3 U$ are zero and one, both with multiplicity ten, form exactly two $H(L)$-conjugacy classes. The nontrivial diagram automorphism exchanges them.
+\end{lemma}
+\begin{proof}
+Lift a diagonal cocharacter through the finite central isogeny $\GL(U)\to H$ in the rational cocharacter space. Let its six coordinates be $a_i\in\Q$. The sum of any three is zero or one. Comparing triples sharing two indices shows $a_i-a_j\in\{-1,0,1\}$. The $a_i$ are not all equal. They have two distinct values, differing by one, with multiplicities $r$ and $6-r$. The range of the triple sums is $\min(r,6-r)$; hence $r=1$ or $5$. The two coordinate lists, up to permutation, are
+\[
+                   (1,0,0,0,0,0),\qquad
+                   (-2/3,1/3,1/3,1/3,1/3,1/3).
+\]
+Both define genuine cocharacters of $H$, since all the exterior-cube weights are integral. Formula~\eqref{eq:star} acts on rational cocharacters by $a_i\mapsto -a_i+(\sum_j a_j)/3$, interchanging the two lists. Inner automorphisms preserve each conjugacy class, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(a)--(b)]
+Part (a) is Lemma~\ref{le:diagram}. Fix a place $v$ above a coefficient prime $\ell$ and embed its algebraic closure in $\mathbb C_\ell$. Use the Hodge--Tate grading of $V_\ell\otimes\mathbb C_\ell$, with the sign of the grading chosen so the weights are $0,1$. It defines a cocharacter $\mu$ of $H_{\ell,\mathbb C_\ell}$. To see the factorization, use the exact tensor Hodge--Tate grading on the category generated by $V_\ell$ and its dual. Every algebraic representation of $G_\ell$ is a subquotient of sums of tensor constructions on this faithful representation; its restriction to the decomposition group is Hodge--Tate. The compatible gradings give a cocharacter of $G_\ell$ by tensor duality, necessarily in its identity component. Equivalently one may pass to an open subgroup with image in $H_\ell$ and use its invariant tensors. This is the Hodge--Tate cocharacter construction used in \cite[Section 3]{Pink}.
+
+For $\sigma\in G_{K_v}$ the grading is stable under the semilinear action on $V_\ell\otimes\mathbb C_\ell$. Thus, as morphisms of algebraic groups,
+\begin{equation}\label{eq:semi}
+               \Ad(\rho_\ell(\sigma))\,\sigma(\mu)=\mu.
+\end{equation}
+The coefficient action on the two $H_\ell$-conjugacy classes in Lemma~\ref{le:classes} is the diagram character $\epsilon_\ell$. This statement about classes is unchanged on passing from an algebraic closure to $\mathbb C_\ell$: a cocharacter there is conjugate to a cocharacter in a chosen split maximal torus. The conjugation action of $\rho_\ell(\sigma)$ on the same classes is $\eta(\sigma)$ by Lemma~\ref{le:normalizer}. Equation~\eqref{eq:semi} implies that their product is trivial. Therefore
+\[
+                 \eta|_{G_{K_v}}=\chi_E|_{G_{K_v}}.
+\]
+This argument applies with $\ell$ equal to the residue characteristic of \emph{each} finite place of $K$, using the same two global characters. The equality on all such decomposition groups implies $\eta=\chi_E|_{G_K}$ by Chebotarev. The fixed field of its kernel is $KE$, proving (b).
+\end{proof}
+
+The point of the calculation is that the cocharacter may have nontrivial coefficient-field descent, but its actual semilinear equivariance has to compensate this by conjugation through the arithmetic group. No rational Hodge tensor or Mumford--Tate equality was used. The passage through the full Galois group cannot be replaced by a comparison only over $K^{\rm conn}$.
+
+\section{Boundary orientation and cross-place arithmetic}\label{sec:orientation}
+We next identify the same character using the semistable monodromy operator, without requiring an algebraization of the embedded half-spin representation in the abelian quotient of the Raynaud 1-motive.
+
+\begin{lemma}[The oriented monodromy form]\label{le:nil}
+Let $N\ne0$ be nilpotent in $\Lie(H)$ with $N^2=0$ on $V=\la^3 U$. Then $N=d\rho(n)$ for a rank-one square-zero nilpotent $n$ on $U$, and $\rk N=6$. Write $D=V/\ker N$, with symmetric nondegenerate form
+\[
+                         q_N(\bar x,\bar y)=\psi(Nx,y).
+\]
+For $g\in H\sqcup HS$ satisfying $gNg^{-1}=tN$, with multiplier $m(g)$, its action $g_D$ is a similitude of $q_N$ with multiplier $m(g)/t$, and
+\begin{equation}\label{eq:orient}
+       \frac{\det(g_D)}{(m(g)/t)^3}=\begin{cases}+1&g\in H,\\-1&g\in HS.\end{cases}
+\end{equation}
+In addition, on $\ker N/\im N$ there are two distinguished four-dimensional spaces in the exterior-cube model, preserved by the inner normalizer of the nilpotent line and exchanged by its outer coset.
+\end{lemma}
+\begin{proof}
+The differential of $\rho$ is an isomorphism of Lie algebras; Jordan decomposition is respected by this faithful Lie representation. Thus $n$ is nilpotent. Complete $n$ to an $\mathfrak{sl}_2$ triple. The six weights of the standard module are symmetric about zero. The largest weight of its exterior cube is the sum of the largest three of them. The condition $N\ne0$, $N^2=0$ makes this sum one. If any standard summand has highest weight at least two, or if there are two nontrivial standard summands, this is impossible. There is exactly one standard two-dimensional summand. Thus $n$ has rank one and $n^2=0$.
+
+Choose $U=La\oplus W\oplus Lb$, $\dim W=4$, $n b=a$, $n(a)=n(W)=0$. Direct exterior multiplication gives
+\begin{align*}
+ D&=b\wedge\la^2 W, & \im N&=a\wedge\la^2 W,\\
+ \ker N/\im N&=\la^3 W\ \oplus\ (a\wedge b\wedge W).
+\end{align*}
+In particular $q_N$ is the wedge quadratic pairing of $\la^2 W$, up to scalar, a split six-dimensional form. It is well defined because $N$ is infinitesimally symplectic; the formula for the similitude multiplier follows from $Ng=t^{-1}gN$.
+
+For $g=\rho(B)$ normalizing the nilpotent line, $B$ preserves $La\subset La\oplus W$ and has diagonal blocks $x,C,y$ in these coordinates. One has $t=x/y$, $m=xy\det C$, and $g_D=y\la^2 C$. Hence $\det(g_D)=y^6(\det C)^3=(m/t)^3$. The two middle pieces are intrinsic as the images of $\la^3(\ker n)$ and $(\im n)\wedge\la^2 U$ in the quotient, so such a $B$ preserves each.
+
+For an outer representative take $g_0=\rho(B_0)S$, where $B_0$ exchanges $a,b$ and fixes $W$ in an ordered basis adapted to the splitting. Formula~\eqref{eq:star} gives $t=-1$, and $m=-1$. On $D$ it acts by signed complement on the six basis bivectors in $W$, up to a common sign. This complement permutes the six bivectors in three disjoint pairs; on each pair its squared signs are $+1$, so its determinant is $-1$. It exchanges the two middle pieces by the same complement calculation. Every other outer line normalizer element differs from this one by an inner line normalizer element. This proves \eqref{eq:orient} and the assertion about the middle quotient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:boundary}]
+Choose a coefficient prime $\ell$ different from the residue characteristic of $v$. The semistable monodromy theorem and the polarized Raynaud lattice description \cite[Expos\'e IX]{SGA7} give a nonzero square-zero logarithm $N_\ell\in\Lie(H_\ell)$ of inertia, up to the scalar depending on a Tate trivialization. Its rank is the toric rank. The quotient $V_\ell/\ker N_\ell$ identifies with $Y_v\otimes\Q_\ell$, and $\psi(N_\ell-, -)$ is the polarized monodromy pairing in this marking, up to a nonzero scalar. The scalar accounts for choosing a generator of the Tate factor and the normalization of the tame character. Using the dual lattice instead gives the same signed discriminant square class. Lemma~\ref{le:nil} gives rank six.
+
+We explain the descent of the discriminant, to distinguish this statement from a mere equality of local isomorphism classes of abstract six-dimensional modules. Choose over $\overline{\Q}_\ell$ a symplectic identification $f$ of the split exterior-cube model with the actual representation, sending the model nilpotent to $N_\ell$. Such an identification exists: one can first match the alternating forms by scalar adjustment and then conjugate the rank-one nilpotent within $H$. The coefficient descent cocycle $f^{-1}\tau(f)$ normalizes the split $H$ and fixes the model form and the model nilpotent. By Lemma~\ref{le:nil}, its determinant on the six-dimensional quotient equals its outer diagram character. But that determinant cocycle is exactly the signed discriminant character of $q_{N_\ell}$: if $M$ is the matrix of the induced quotient identification, then $M^t q_{N_\ell}M=q_0$, the split model form. Thus $(\det M)^2=\det(q_0)/\det(q_{N_\ell})$ and the Galois sign on $\det M$ is the character of $-\det(q_{N_\ell})$ since $\det(q_0)$ is $-1$ modulo squares. This proves equality of the signed discriminant character of the actual toric form with $\epsilon_\ell$ at every $\ell\ne\operatorname{char}k(v)$. Scalar changes do not affect the square class in dimension six. Lemma~\ref{le:diagram} and Chebotarev over $\Q$ imply \eqref{eq:disc} globally.
+
+On the original local decomposition group, the monodromy operator satisfies
+\[
+ \rho_\ell(\sigma)N_\ell\rho_\ell(\sigma)^{-1}=\chi_\ell(\sigma)N_\ell,
+ \qquad m(\rho_\ell(\sigma))=\chi_\ell(\sigma).
+\]
+The first equality follows from conjugation of tame inertia (or the Weil--Deligne relation), the second from the polarization. In particular the quotient action is an isometry, and \eqref{eq:orient} becomes $\det(\sigma|Y_v\otimes\Q_\ell)=\eta(\sigma)$. Its left side is the determinant of the original rational lattice action, even if the lattice is nonsplit. By Section~\ref{sec:HT}, $\eta=\chi_E|_{G_K}$. This is \eqref{eq:orientation}. The same discriminant proof over a finite semistable extension does not change the coefficient group $H_\ell$ or its diagram character. This proves the potential-reduction version.
+\end{proof}
+
+These statements identify the boundary character with the global Frobenius character even when there are no canonically identified rational abelian quotients across different places. In particular, before choosing splitting extensions, a split bad semistable place cannot have a nontrivial component character. This restriction concerns the descent of the actual lattice, not the choice of a rational Clifford model. It complements the signed-discriminant and similarity restrictions in the preceding semistable work; the toric rank six itself is the known exceptional rank in the setting of Gajda--Hindry \cite{GH}.
+
+\section{Characteristic polynomials on the outer component}\label{sec:outer}
+Here we give the algebraic computation that controls both conductors and good reduction. It does not require an actual six-dimensional geometric realization of the standard representation.
+
+\begin{lemma}[Even factor of degree twelve]\label{le:even}
+Let $g\in HS$, write $g=\rho(B)S$, and put $m=\det B$, $C=B B^{-t}$. Then
+\begin{equation}\label{eq:square}
+                       g^2=-m\rho(C).
+\end{equation}
+The spectrum of $C$ is reciprocal, with multiplicities. Moreover
+\begin{equation}\label{eq:divisor}
+              \det(X^2 I_6+mC)\ \mid\ \det(XI_{20}-g).
+\end{equation}
+On a nonempty Zariski open subset of $HS$ the right side is squarefree, the polynomial on the left is its monic gcd with its substitution $X\mapsto-X$, and that gcd has degree twelve.
+\end{lemma}
+\begin{proof}
+Formula~\eqref{eq:square} follows from \eqref{eq:star} and $S^2=-1$. Since $C^{-t}=B^{-t}B=B^{-1}CB$, its eigenvalue multiset is reciprocal. On a dense open set of matrices $B$, the eigenvalues of $C$ are distinct and can be ordered as $(c_1,c_1^{-1},c_2,c_2^{-1},c_3,c_3^{-1})$, with none equal to $1$ or $-1$. This open set is nonempty: choose three nonsingular blocks $\bigl(\begin{smallmatrix}0&c_i\\1&0\end{smallmatrix}\bigr)$ with general $c_i$. By conjugating $g$ with $\rho(h)$ for $h\in\operatorname{SL}_6(L)$, one may diagonalize $C$; the new $B$ is $hBh^t$ (formula~\eqref{eq:star}). Since $B=CB^t$, its only possible nonzero entries are between reciprocal eigenspaces. Thus $B$ is monomial, pairing the indices in three pairs.
+
+On the twenty basis triples, $g$ sends the triple $I$ to $\pi(I^c)$ up to a nonzero scalar, where $\pi$ exchanges the indices of each pair. The fixed triples are exactly the eight selecting one index from each pair. The remaining twelve triples consist of six two-cycles: choose the single occupied index of one pair, fill one of the other pairs and leave the last empty. For each such cycle the square of $g$ on the two-dimensional span is the scalar $-m c$ where $c$ is the eigenvalue of $C$ for the single occupied index. Hence that two-cycle contributes $X^2+mc$. The six cycles exhaust the six eigenvalues of $C$, proving \eqref{eq:divisor} on the open set. On each fixed triple the squared eigenvalue is $-m c_1^{\pm1}c_2^{\pm1}c_3^{\pm1}$. For general independent $c_i$, these eight products and the six single eigenvalues are pairwise distinct. Hence all twenty eigenvalues of $g$ are distinct, and the opposite pairs are exactly the six two-cycles. This gives the generic gcd statement. Finally the divisor on the left of \eqref{eq:divisor} is monic and its coefficients are regular on $\GL_6$. The remainder of polynomial division is regular and vanishes on a dense open set; it vanishes everywhere. This proves the divisibility for every $B$.
+\end{proof}
+
+\begin{remark}[A further generic polynomial relation]\label{rem:polynomial}
+In the squarefree degree-twelve gcd case, suppose also that the six roots of $R_v(T)$ are distinct and none is fixed by $\beta\mapsto q_v^2/\beta$. They split into three reciprocal pairs $\{\beta_i,q_v^2/\beta_i\}$, because $\beta=-q_v c$ in Lemma~\ref{le:even}. Then the squared roots of $S_v(X)$ are precisely
+\[
+ \frac{\beta_1'\beta_2'\beta_3'}{q_v^2},\qquad
+ \beta_i'\in\{\beta_i,q_v^2/\beta_i\}.
+\]
+Indeed this is the fixed-triple formula in the proof, with $(-q_v)^3/q_v^2=-q_v$. Under the additional assumptions the eigenvalues of $C$ are distinct and not $\pm1$, so the same monomial-basis calculation applies without a genericity argument. This is a checkable refinement of the even-factor test whenever the stated hypotheses hold.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{th:frob}]
+At any good place $v$ with $\chi_E(\Frob_v)=-1$, the arithmetic Frobenius on $V_\ell$ for $\ell\ne\operatorname{char} k(v)$ is outer by Section~\ref{sec:HT}, and its multiplier is $q_v$. Lemma~\ref{le:even} gives \eqref{eq:gcd} without any semisimplicity requirement on the outer element. If the gcd has degree twelve, its monic normalization equals its substitution $X\mapsto-X$; hence it is even. Monic divisors of monic integral polynomials that have rational coefficients have integral coefficients, so $R_v$ and $S_v$ are integral. If $P_v$ is squarefree the factors are coprime. The actual Frobenius endomorphism of $A_v$ has characteristic polynomial $P_v$, and its minimal polynomial divides $P_v$ with the same roots (by faithfulness of a rational Tate module on endomorphisms). The coprime factors give complementary idempotents in the rational algebra generated by Frobenius. Their images in the isogeny category are abelian varieties over the residue field, with the asserted dimensions and polynomials.
+
+For the density statement, fix one coefficient prime $\ell$. The Zariski closure of the image of $G_K$ is $G_\ell$, and the outer coset, if nonempty, is a geometrically irreducible component. A conjugation-invariant proper Zariski closed subset of this component meets the compact Galois image in a Haar measure-zero set. Indeed every open subgroup of the Galois image is Zariski dense in the identity component of its closure (up to the possible finite component factor), and a proper algebraic zero locus cannot contain an open subset of the corresponding coset. More explicitly, on $\ell$-adic analytic charts of the compact image a nonzero analytic function has zero set of measure zero unless it vanishes identically on an open chart. Applying this to defining equations proves the measure assertion. Finite quotient Chebotarev, approximating the closed subset by congruence neighborhoods, gives Dirichlet density zero for its Frobenius set. This is the usual algebraic Chebotarev argument \cite{Serre}; see also \cite[Proposition 6.11]{Pink}. The exceptional closed subsets for Lemma~\ref{le:even} are conjugation-invariant (the squarefreeness and gcd conditions are polynomial conditions). The generic claim follows.
+\end{proof}
+
+\section{Conductors and a finite test}\label{sec:conductor}
+\begin{lemma}[Fixed subspace bound]\label{le:fix}
+Every outer element $g$ in the normalizer satisfies $\dim V^g\leq14$.
+\end{lemma}
+\begin{proof}
+Let $a,b$ be the algebraic multiplicities of the eigenvalues $1,-1$ of $g$ on $V$. The gcd of its characteristic polynomial with the polynomial at $-X$ has degree at most $20-|a-b|$. Lemma~\ref{le:even} gives degree at least twelve, so $|a-b|\leq8$. Since $a+b\leq20$, we get $a\leq14$, which bounds the geometric fixed space too.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(c)--(d)]
+Take a coefficient prime $\ell$ different from the residue characteristic at $v$. Each inertia or positive upper-numbering ramification subgroup on which $\eta$ is nontrivial contains an element with outer image. Its fixed space on $V_\ell$ has codimension at least six by Lemma~\ref{le:fix}. The tame term in the Artin conductor is the codimension of full inertia invariants, and the Swan term is the integral over positive upper-numbering ramification groups of their fixed-space codimensions. For the one-dimensional quadratic character the corresponding codimension is one on every group where it is nontrivial and zero otherwise. Comparing these terms gives $a_v(A)\geq6 a_v(\eta)$, including possible wild quadratic ramification. Use Theorem~\ref{th:main}(b) to obtain \eqref{eq:cond}. At a semistable place inertia acts by unipotents; any unipotent element of an algebraic group in characteristic zero belongs to the identity component, by the connected Zariski closure of the powers of a unipotent. Therefore $\eta$ is unramified there.
+
+If the potential toric rank is positive, after finite local extension the nonzero $N_\ell$ from Lemma~\ref{le:nil} has rank six. It is normalized by the original decomposition group with factor $\chi_\ell$, and inertia fixes the nilpotent itself since $\ell\ne\operatorname{char}k(v)$. All full inertia invariants lie in $\ker N_\ell$. If $\eta$ is ramified, choose an inertia element $g$ with outer component. It has $t=m=1$ in \eqref{eq:orient}. Its determinant on the six-dimensional top quotient is $-1$, so its invariant dimension there is at most five. Via the equivariant isomorphism induced by $N_\ell$, its invariant dimension on $\im N_\ell$ is also at most five. The two four-dimensional middle spaces are exchanged, so their invariant dimension in $\ker N_\ell/\im N_\ell$ is at most four. The dimension of inertia invariants on $\ker N_\ell$ is consequently at most nine (invariants of an extension inject modulo invariants of the subobject into invariants of the quotient). The tame codimension is at least eleven. The Swan comparison above is unchanged. This gives \eqref{eq:strongcond}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cases}]
+If $K$ contains no imaginary quadratic subfield, an imaginary quadratic $E$ is not contained in $K$. Theorem~\ref{th:main}(b) excludes the exceptional case if $K^{\rm conn}=K$. If $K=\Q$, the nontrivial quadratic character $\chi_E$ has conductor $|D_E|$. Comparing conductor exponents at each rational prime in \eqref{eq:cond} gives $|D_E|^6\mid N_A$. A nontrivial quadratic field over $\Q$ has some finite ramification, as also follows from Minkowski's discriminant bound. In fact the two asserted reduction criteria work over any number field $K$ of odd degree. To see this, take a rational prime $p$ ramified in $E$. Since $\sum_{v\mid p}e_vf_v=[K:\Q]$ is odd, there is some $v$ for which both $e_v$ and $f_v$ are odd. The ramification index of $K_vE_p$ over $\Q_p$ is divisible by two, since $E_p/\Q_p$ is ramified quadratic, whereas $e(K_v/\Q_p)=e_v$ is odd. The relative extension $K_vE_p/K_v$ therefore has ramification index two. Thus the arithmetic component character is ramified at $v$, requiring nonsemistable reduction and conductor exponent at least six there. Either of the stated reduction hypotheses excludes the exceptional case. The finite candidate list is obtained from this divisibility and Theorems~\ref{th:boundary}, \ref{th:frob}, \ref{th:newton}; if none survive, the classification in Section~\ref{sec:setting} forces full symplectic monodromy at every coefficient prime. The absolute Hodge inclusion then proves the Mumford--Tate equality.
+\end{proof}
+
+In applying the finite test, a good rational prime $p$ with Kronecker symbol $(D/p)=-1$ must satisfy the even-factor condition, and its $p$-rank must lie in $\{0,1,2,6\}$. In particular an ordinary good prime with $(D/p)=-1$ rules out that candidate. The stronger conductor inequality \eqref{eq:strongcond} can be used where the potential toric rank is known to be positive. The criterion is sufficient; there is no claim that a nonempty list establishes the exterior-cube alternative. The conclusion for everywhere-semistable tenfolds over odd-degree fields is unconditional under \eqref{eq:end}, and does not presuppose the existence of an eligible CM Raynaud boundary. No specific previously unresolved individual tenfold is asserted to have been identified in this work.
+
+\section{Crystalline restriction on outer Newton polygons}\label{sec:newton}
+We give the promised proof of the slope list. An important issue is that the standard six-dimensional representation of the covering group $\GL_6$ is not assumed to lift to a geometric Galois representation. The only auxiliary isocrystal we use is the actual adjoint subrepresentation in $\End(V_p)$.
+
+\begin{lemma}[Frobenius in the actual disconnected group]\label{le:cris}
+Let $v$ be a good place of residue characteristic $p$, put $F=K_v$, and let $F_0$ be its maximal unramified subfield with $f=[F_0:\Q_p]$. On the tensor category of algebraic representations of $G_p$ (using the dual Tate representation if needed), crystalline comparison gives a fiber functor over $F_0$. After choosing a tensor isomorphism over an algebraic closure with the ordinary forgetful functor, the linear power $\varphi^f$ acts as an element $g\in G_p(\overline{\Q}_p)$. Its characteristic polynomial on $H^1$ is $P_v$, its multiplier is $q_v=p^f$, and its component sign is $\eta(\Frob_v)$.
+\end{lemma}
+\begin{proof}
+Good reduction makes $H^1_{\acute et}$ crystalline. Crystalline representations form an exact tensor category closed under duals and subquotients, so every algebraic representation of the group generated by $H^1$ is crystalline after restriction to $G_F$. The functor $D_{\rm cris}$ on this category is exact tensor and dimension-preserving \cite{Fontaine,FaltingsCris}. The tensor isomorphism torsor between this functor and the standard one has a point over an algebraic closure. The power $\varphi^f$ is $F_0$-linear and a tensor automorphism, so under this isomorphism corresponds to $g\in G_p$. The $H^1$ polynomial and pairing multiplier follow from good-reduction comparison and the Tate factor $\Q_p(-1)$. The one-dimensional representation of $G_p$ given by its component character is unramified at $v$ (also by the result at a semistable place). On its crystalline realization $\varphi^f$ acts by its Frobenius sign; the inverse convention makes no difference for a sign. Thus the component of $g$ is as asserted. The dual representation changes neither the geometrical exterior-cube type nor the component character.
+\end{proof}
+
+\begin{proof}[Proof of the slope list in Theorem~\ref{th:newton}]
+At an outer good place use $g$ from Lemma~\ref{le:cris}, which after extending scalars and choosing an exterior-cube model is $\rho(B)S$. Put $m=q_v$ and $C=B B^{-t}$ as in Lemma~\ref{le:even}. Reciprocal eigenvalues of $C$, counted with multiplicity, have normalized valuations
+\[
+        \frac{v_p(c)}{2f}\in\{x_1,x_2,x_3,-x_1,-x_2,-x_3\},
+          \qquad x_1\geq x_2\geq x_3\geq0,
+\]
+where $v_p(p)=1$. This is a statement about the eigenvalues, valid also for repeated eigenvalues. Formula~\eqref{eq:square} shows that the slopes on the twenty-dimensional isocrystal are exactly $1/2$ plus the sums of three distinct entries in this six-entry list, with entries indexed even when equal. Since $H^1$ has slopes between zero and one, $s=x_1+x_2+x_3\leq1/2$.
+
+We also know the slopes on the actual subobject $\mathfrak h^{\rm der}=\Lie(H_p^{\rm der})\subseteq\End(V_p)$. It is stable under $G_p$, hence is a crystalline representation at $v$. Its geometric model is $\mathfrak{sl}_6$ with the conjugation action (also for the outer component). The square of $g$ acts on it by $\Ad(C)$, so its slopes are the differences of the six normalized valuations above, together with the zero Cartan slopes. If $x_1>0$ and exactly $r$ of the positive entries equal $x_1$, its largest slope is $2x_1$ with multiplicity $r^2$. The subtraction of the scalar line in $\End(U)$ affects only slope zero. For either isocrystal, the denominator in lowest terms of a slope divides its multiplicity by the Dieudonn\'e--Manin classification \cite{Manin}. Here slopes are normalized by $f$ for the eigenvalues of $\varphi^f$.
+
+If $0<s<1/2$ and $x_2,x_3>0$, the largest $H^1$ slope $1/2+s$ has multiplicity one, impossible. If exactly two entries are positive it has multiplicity two, again impossible because there is no half-integral value strictly between $1/2$ and one. If exactly one entry is positive, the largest adjoint slope $2x_1\in(0,1)$ has multiplicity one, impossible. Therefore either $s=0$ or $s=1/2$.
+
+For $s=1/2$ and $x_1>x_2$, the largest adjoint slope has multiplicity one, so $2x_1=1$ and $x_2=x_3=0$. If $x_1=x_2>x_3>0$, then $2x_1\in(1/3,1/2)$ has multiplicity four. There is no multiple of $1/4$ in that interval; thus this case cannot occur. If $x_1=x_2>x_3=0$, one has $x_1=x_2=1/4$. Finally $x_1=x_2=x_3>0$ forces all three equal to $1/6$. Thus the only possible triples are
+\[
+          (0,0,0),\quad (1/6,1/6,1/6),\quad
+          (1/4,1/4,0),\quad (1/2,0,0).
+\]
+Counting all twenty triple sums gives exactly \eqref{eq:polygons}. This proof uses neither the existence of a geometric standard six-dimensional representation nor a Hodge tensor defining the exceptional group.
+\end{proof}
+
+\section{Density over the original field}\label{sec:density}
+The trace of the even factor distinguishes the generic outer Newton polygon. This argument is in the spirit of the ordinary-density arguments of Serre and Pink, but takes place on the disconnected component.
+
+\begin{proof}[Proof of the density assertions in Theorem~\ref{th:newton}]
+Assume $E\not\subset K$. The outer component occurs at density $1/2$ of the good places by Chebotarev and the character calculation. On the generic open subset from Lemma~\ref{le:even} define
+\[
+ R_g(T)=\det(T I_6+m C),\qquad
+ a(g)=\frac{\text{sum of roots of }R_g}{m}=-\Tr C.
+\]
+It is an intrinsic conjugation-invariant rational function on the outer component: the monic gcd of $P_g(X)$ and $P_g(-X)$ on its degree-twelve locus determines $R_g$, and the multiplier is intrinsic. For example the coefficients of the monic gcd are rational functions on a nonempty open set by polynomial Euclidean division. Equivalently the formula on $\GL_6$ is invariant under changing a lift $B$ by its central $\mu_3$ ambiguity. This function is nonconstant because for the monomial blocks of Lemma~\ref{le:even} the reciprocal parameters $c_i$ can vary freely. Consequently each of its finitely many specified level sets is contained in a proper Zariski closed subset of the outer component, after restricting to the generic open set.
+
+Discard the nongeneric Frobenius places (density zero by Theorem~\ref{th:frob}) and the places of absolute residue degree greater than one (also density zero, since their norm-reciprocal sum stays bounded as the Dirichlet parameter tends to one). Thus $q_v=p$ for the places considered. The roots $\beta$ of $R_v(T)$ are algebraic integers of complex absolute value $p$, since their square roots are Weil eigenvalues of $P_v$. Using the crystalline computation and the generic gcd identification, their $p$-adic valuations are $1\pm 2x_i$. If the triple is anything other than $(1/2,0,0)$ in the slope proof, all six valuations are strictly positive. Then their sum, an ordinary rational integer, is divisible by $p$. Its complex absolute value is at most $6p$, so
+\[
+                         a(\Frob_v)\in\Z\cap[-6,6].
+\]
+Algebraic Chebotarev on the outer component, as justified in Section~\ref{sec:outer}, shows that these finitely many proper level sets have density zero. The last polygon in \eqref{eq:polygons} thus occurs at relative density one among the outer places.
+
+Pink's theorem on ordinary reduction \cite[Theorem 7.1]{Pink} applies to the exterior-cube group over $K^{\rm conn}$, and gives ordinary reduction there at density one. The inner good places of $K$ split in $K^{\rm conn}$, and the two primes above each have the same norm and Newton polygon. It follows that the inner nonordinary places have density zero. Conversely no outer place is ordinary by the slope list. This gives both density-$1/2$ assertions. When $E\subset K$, the connectedness field equals $K$, so Pink's theorem gives ordinary density one directly.
+
+For the factor description at generic outer places with $(x_1,x_2,x_3)=(1/2,0,0)$, the six roots of $R_v(T)$ have valuations normalized by $f$ equal to $0,2,1,1,1,1$. The degree-twelve factor $R_v(X^2)$ therefore has slopes $0^2,(1/2)^8,1^2$. Subtracting these from the full polygon gives $0^4,1^4$ for the complementary degree-eight factor. The rational idempotents in the proof of Theorem~\ref{th:frob} realize these as actual six- and four-dimensional abelian isogeny factors over the residue field. This completes the proof.
+\end{proof}
+
+\section{The relation to rational point-span descent}\label{sec:limits}
+We describe precisely what these global restrictions do and do not resolve in the previous Raynaud approach. At a split semistable place with CM abelian quotient $B\sim C^4$ and CM field $E$, the projected period map has a rational point-span envelope in a space of maps from the toric lattice to the abelian multiplicity space. In the preceding note, $d_v$ denoted the rational $E$-dimension of the span of its coordinate points, and $k_v$ denoted the $E_p$-rank of their local elliptic logarithms, with $E_p=E\otimes\Q_p$ a field. Under the stated hypotheses the sufficient inequality $2k_v-d_v\geq2$ ensures the algebraicity of the embedded negative-weight subspace. This note proves no new universal inequality of that kind. Its unconditional results avoid the mixed reconstruction and toroidal specialization steps completely.
+
+The new character identifies the signed monodromy form, arithmetic components, and toric orientation across places for the \emph{same} global abelian variety. But it is a discrete character. It does not determine the embedded local action of the inner group on the four-dimensional CM multiplicity space, or a rational correspondence between the actual period points at two distinct places. In particular the global diagram field is not a global elliptic curve or an identification of the different Raynaud quotients. Rational similarity of the toric forms, even when available, is not an identification of rational point-span envelopes.
+
+There is also a limitation on the earlier distinct-root hypothesis worth recording. Suppose an eligible nonsplit place has a CM elliptic quotient with all endomorphisms defined over the local field, good reduction, and CM field equal to the signed-discriminant field $E$. If $p$ is inert in $E$ and $E^\times$ has only $\pm1$ as roots of unity, the two residue Frobenius roots cannot be distinct. Indeed Frobenius commutes with the CM endomorphisms, so belongs to $E$ (the centralizer of $E$ in the rational endomorphism algebra of a reduced elliptic curve is $E$, both in the ordinary and supersingular cases). If its root is $\alpha\in E$, then $\alpha\bar\alpha=p^f$. At an inert prime the only prime ideal over $p$ is fixed by conjugation. At other primes $\alpha$ is a unit. Hence $\alpha/\bar\alpha$ is an algebraic unit of norm one, so is a root of unity. If the roots are distinct it must be $-1$. Then $\alpha^2=-p^f$, which forces $E=\Q(i)$ for even $f$, and $E=\Q(\sqrt{-p})$ for odd $f$. The first is incompatible with the roots-of-unity hypothesis and the second with $p$ being inert. Thus one cannot automatically arrange the distinct-root nonsplit setting by going to an inert place; ramification, extra roots of unity, or other hypotheses must be considered separately. This observation restricts the domain of the earlier distinct-root bridge, not the unconditional theorems of this note.
+
+Finally consider the local unitary rotation phenomenon. A rotated local polarized degeneration may have the same marked Galois representation at every coefficient prime, at any finite collection of places. It need not be isogenous to the original local abelian variety. If such a nonisogenous local rotation were realized by a second number-field abelian variety $A'/K$ with the entire original compatible system, then the equality of good Frobenius polynomials at a density-one set of primes would give an isomorphism of semisimplified global rational Tate representations by Chebotarev and Brauer--Nesbitt. Faltings's theorem would imply a global isogeny, and its base change at every place would give a local isogeny. This is incompatible with a nonisogenous local rotation. The same argument applies after a common finite extension, if nonisogeny is geometric. In the isogenous case the rational algebraic map on the boundary carries embedded algebraicity along the isogeny marking. However, equality of restrictions at a finite collection of places is not equality of the global compatible systems. Even an entire collection of prescribed local representation isomorphisms does not, merely as abstract local maps, give a single global tensor-compatible marking. We have not ruled out a local rotation having some other global geometric origin with a different compatible system. This distinction prevents the use of Faltings's global theorem to assert the desired bound on $d_v$ in the remaining exceptional cases.
+
+Theorems~\ref{th:main}--\ref{th:newton} therefore provide global exclusion tests: any hypothetical exceptional counterexample must satisfy all the conductor, orientation, even-factor and Newton polygon constraints. The main unresolved implication is to control the \emph{actual} projected period points of an individual globally defined variety, beyond these representation-theoretically recoverable invariants. In particular no claim is made that the logarithmic rank inequality must hold at any of its bad places.
+
+\section{Scope, prior work, and verification status}\label{sec:scope}
+Pink's classification, rational interpolation, diagram comparison at almost all coefficient primes, and ordinary-density theorem over the connectedness field are the fundamental prior results. The explicit root multiplicity computation is an elementary specialization of his interpolation method. The new use of actual Hodge--Tate equivariance in the disconnected group gives an identity between the coefficient-field diagram character and the arithmetic component character. We use the latter identity to couple the lattice orientation, conductor, and good Frobenius constraints before passing to the connectedness field. The slope list is of the kind arising in the unitary Shimura setting (compare the $(1,n-1)$ case studied by B\"ultel--Wedhorn \cite{BW}); we do not claim a new classification of Newton strata of Shimura varieties. The point here is to derive the restriction for an actual compatible system under the exterior-cube \emph{monodromy} hypothesis alone, without a lift of the standard representation or Mumford--Tate equality. The relative-density argument also extends the connected-field statement to a precise prediction over the original field in this case. Gajda--Hindry \cite{GH} use bad semistable reduction to extend Pink's criterion; their exceptional toric rank is six for dimension ten. Tankeev's dimension-$2p$ result \cite{Tankeev} explicitly excludes $p=5$. Kisin--Zhou \cite{KZ} establish a stronger form of compatibility for semistable abelian varieties in the actual Mumford--Tate group; their result is not an identification of a specified embedded exceptional arithmetic subgroup with rational Hodge tensors.
+
+Targeted searches in these related directions did not locate an identical statement of the combined component identity, conductor bound, outer Newton and density criterion, or its everywhere-semistable odd-degree-field application. This is not a comprehensive literature-wide priority assertion. All new implications are presented with proofs using the cited standard theorems; independent human expert verification is still required, in particular of the disconnected-group Hodge--Tate and crystalline comparisons. Earlier manuscripts are separate research drafts and are not reissued or independently recertified here. The present argument does not use their more delicate mixed tensor descent assertions. No general solution of MathDB \#332879 is claimed.
+
+\paragraph{AI assistance disclosure.} This research manuscript was developed with substantial assistance from ChatGPT (GPT-6.2), including mathematical reasoning, proof construction and adversarial checks, literature retrieval, writing, and \LaTeX\ preparation. The arguments and references have not received independent human expert verification. The two listed emails are correspondence contacts only; no authorship, institutional endorsement, or submission is implied. No external posting or submission was made.
+
+\begin{thebibliography}{99}\small
+\bibitem{BW} O. B\"ultel and T. Wedhorn, Congruence relations for Shimura varieties associated to some unitary groups, \emph{J. Inst. Math. Jussieu} \textbf{5} (2006), 229--261.
+\bibitem{Deligne} P. Deligne, Hodge cycles on abelian varieties, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Math. \textbf{900}, Springer, 1982, 9--100.
+\bibitem{Faltings} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern, \emph{Invent. Math.} \textbf{73} (1983), 349--366.
+\bibitem{FaltingsCris} G. Faltings, Crystalline cohomology and $p$-adic Galois-representations, in \emph{Algebraic Analysis, Geometry, and Number Theory}, Johns Hopkins University Press, 1989, 25--80.
+\bibitem{Fontaine} J.-M. Fontaine, Repr\'esentations $p$-adiques semi-stables, \emph{Ast\'erisque} \textbf{223} (1994), 113--184.
+\bibitem{GH} W. Gajda and M. Hindry, Remarks on a theorem of Pink in presence of bad reduction, arXiv:2307.10140 (2023), \url{https://arxiv.org/abs/2307.10140}.
+\bibitem{SGA7} A. Grothendieck, Mod\`eles de N\'eron et monodromie, in \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique (SGA 7 I)}, Expos\'e IX, Lecture Notes in Math. \textbf{288}, Springer, 1972.
+\bibitem{KZ} M. Kisin and R. Zhou, Strongly compatible systems associated to semistable abelian varieties, arXiv:2505.02165 (2025), \url{https://arxiv.org/abs/2505.02165}.
+\bibitem{LP} M. Larsen and R. Pink, A connectedness criterion for $\ell$-adic Galois representations, \emph{Israel J. Math.} \textbf{97} (1997), 1--10; \url{https://people.math.ethz.ch/~pink/ftp/LP4.pdf}.
+\bibitem{Manin} Y. I. Manin, The theory of commutative formal groups over fields of finite characteristic, \emph{Russian Math. Surveys} \textbf{18} (1963), no. 6, 1--83.
+\bibitem{Pink} R. Pink, $\ell$-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture, \emph{J. Reine Angew. Math.} \textbf{495} (1998), 187--237; author's version at \url{https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf} (numbered results as cited).
+\bibitem{Serre} J.-P. Serre, Quelques applications du th\'eor\`eme de densit\'e de Chebotarev, \emph{Publ. Math. IH\'ES} \textbf{54} (1981), 123--201.
+\bibitem{Tankeev} S. G. Tankeev, Algebraic cycles on an abelian variety without complex multiplication, \emph{Russian Acad. Sci. Izv. Math.} \textbf{44} (1995), 531--553, \url{https://doi.org/10.1070/IM1995v044n03ABEH001611}.
+\end{thebibliography}
+\end{document}
