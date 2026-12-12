@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Semistable boundary restrictions for exterior-power monodromy}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\la}{\bigwedge}
+\newcommand{\Dst}{D_{\mathrm{st}}}
+\newcommand{\Dcris}{D_{\mathrm{cris}}}
+\newcommand{\dd}{\mathrm{der}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\fs}{\mathfrak{sl}}
+\title{Semistable boundary restrictions for exterior-power monodromy\\[3pt]\large Toric discriminants, Newton polygons and mixed periods}
+\author{\small\texttt{admin@cosmosgeek.org}\quad\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026\quad\textbar\quad Research note; not a solution of the general conjecture}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be an abelian variety over a number field with geometric endomorphism ring $\Z$ and dimension $g=\tfrac12\binom{2r}{r}$, where $r\ge3$ is odd. The exterior-power alternative to full symplectic monodromy is one of the exceptions in Gajda--Hindry's bad-reduction theorem. We give further necessary conditions for this alternative at every place of bad semistable reduction. The signed discriminant of the polarized toric monodromy form realizes a power of the diagram character of the type $A_{2r-1}$ monodromy group, at every coefficient prime, including the residue characteristic. In particular, if $r-1$ is a power of two, all such places determine the same imaginary quadratic field, contained in the connectedness field. The abelian quotient of the special fiber is isogenous, after splitting the torus and lattice, to a power of an elliptic curve and has either ordinary or supersingular Newton polygon. Moreover, when its Frobenius polynomial has two distinct roots, all its residue-field endomorphisms lift rationally to the abelian part of Raynaud uniformization. The latter is then isogenous to a power of a CM elliptic curve. Finally, the logarithms of the projected period lattice have rank exactly half the toric rank, and satisfy an isotropy equation for the inverse polarized monodromy pairing. The proofs use the rank-one nilpotent in the standard exterior-power model, the two canonical middle-weight pieces, and the Hodge filtration of the semistable tensor functor. Violating any necessary condition excludes the exceptional monodromy and proves full Mumford--Tate equality. These arguments do not descend a generic monodromy quartic to a Betti Hodge tensor and do not settle the conjecture in general.
+\end{abstract}
+
+\section{Statement and scope}
+Write $V_\ell=H^1_{\mathrm{\acute et}}(A_{\overline K},\Q_\ell)$ and $H_\ell=G_\ell(A)^\circ$ for the connected algebraic monodromy group. Let $K^{\rm conn}$ be the finite connectedness extension over which all the algebraic monodromy groups are connected \cite{LPconn,Pink}. Polarization gives $H_\ell\subseteq\MT(A)_{\Q_\ell}\subseteq\GSp(V_\ell)$ under comparison \cite{Deligne,Pink}. The registered problem MathDB \#332879 (JSP-001048) \cite{MathDB,Sponsor} asks for equality of the first two groups for every abelian variety and prime. Passing to finite extensions does not affect the connected groups or the problem.
+
+Fix odd $r\ge3$ and put
+\begin{equation}\label{eq:numbers}
+ m=r-1,\qquad g=\frac12\binom{2r}{r},\qquad
+ s=\binom{2m}{m},\qquad d=\binom{2m}{m-1},\qquad h=s/2.
+\end{equation}
+Thus $g=s+d$. In particular $(g,s,d)=(10,6,4)$ for $r=3$.
+Assume $\End_{\overline K}(A)=\Z$ and that there is a place of bad semistable reduction. Work at a completion $F$ after a finite extension of $K^{\rm conn}$, enough to split the torus and period lattice. Write $k_F=\mathbb F_q$ for its residue field of characteristic $p$, $F_0=W(k_F)[1/p]$, and $f=[k_F:\mathbb F_p]$. The Raynaud uniformization has torus $T$, lattice $Y$, and abelian scheme $\mathcal B/\mathcal O_F$ with good reduction; write $B=\mathcal B_{k_F}$ and $B_F=\mathcal B_F$. These are the abelian quotient of the special fiber and its characteristic-zero lift in the uniformization, respectively. In particular $B_F$ is not assumed to be a subquotient of the global $A$ as an abelian variety. We use rational isogenies throughout.
+
+Let $Q_v$ denote the symmetric positive definite rational form on $Y\otimes\Q$ obtained by polarizing Grothendieck's monodromy pairing. For a nonprincipal polarization, use the polarization isogeny to identify the two period lattices rationally. A different basis changes the determinant by a square. At rank $s=2h$ define its signed discriminant by
+\[
+ \delta_v=(-1)^h\det Q_v\quad\text{in }\Q^\times/\Q^{\times2}.
+\]
+A further finite local extension with ramification index $e$ multiplies the pairing by $e$ after rational lattice identification. Hence the squareclass at even rank is unchanged. We fix one polarization globally. The sign convention or replacing the form by its rational dual also does not change this class.
+
+\begin{theorem}[Boundary restrictions]\label{thm:main}
+Under the hypotheses above, either
+\[
+ H_\ell=\MT(A)_{\Q_\ell}=\GSp(V_\ell)\quad\text{for all }\ell,
+\]
+or the following conditions hold.
+\begin{enumerate}
+\item For every $\ell$ the geometric pair $(H_\ell,V_\ell)$ is the image of $\GL_{2r}$ acting on $\la^r$ of its standard space, with the wedge pairing. Every place of bad semistable reduction has toric rank $s$ in \eqref{eq:numbers}.
+\item Let $\epsilon_\ell:\operatorname{Gal}(\overline{\Q}_\ell/\Q_\ell)\to\{\pm1\}$ be the diagram character of the derived group of this type, trivial for an inner form. At each bad semistable place,
+\begin{equation}\label{eq:delta}
+ \chi_{\delta_v,\ell}=\epsilon_\ell^{\,h}\qquad\text{for every rational prime }\ell,
+\end{equation}
+where the left side is the quadratic character attached to the local squareclass of $\delta_v$.
+\item For split reduction as above, $B$ has dimension $d$ and its Frobenius polynomial has the form
+\begin{equation}\label{eq:poly}
+ P_B(X)=(X^2-tX+q)^d,\qquad t\in\Z.
+\end{equation}
+It is either ordinary or supersingular, and is isogenous over $k_F$ to the $d$th power of an elliptic curve. Its Newton polygon is ordinary exactly when $\epsilon_p$ is trivial.
+\item If the quadratic in \eqref{eq:poly} has distinct roots $\alpha,\beta$, put $E_B=\Q(\alpha)$, an imaginary quadratic field. Specialization is an isomorphism
+\begin{equation}\label{eq:lift}
+ \End^0_F(B_F)\ \xrightarrow{\ \sim\ }\ \End^0_{k_F}(B),
+\end{equation}
+where $\End^0=\End\otimes_\Z\Q$. In particular $B_F$ is isogenous over $F$ to a $d$th power of an elliptic curve with CM by $E_B$ (all the stated CM endomorphisms are defined over $F$). Also $\epsilon_\ell=\chi_{E_B,\ell}$ for every $\ell\ne p$.
+\item In the Raynaud extension, let $u:Y\to B_F(F)$ be the projection of the period lattice. In lattice and Lie algebra bases, form the $d\times s$ matrix $L_u$ whose columns are $\log_{B_F}u(y_i)$. Then
+\[
+ \rank_F L_u=h,\qquad L_u Q_v^{-1}L_u^{\mathsf T}=0.
+\]
+In particular $Q_v$ is hyperbolic over $F$. These assertions concern the mixed period data, even when Frobenius is scalar.
+\end{enumerate}
+No distinct-root hypothesis is needed for the discriminant, Newton-polygon or mixed-period claims. When Frobenius is scalar and $B$ supersingular we make no assertion of endomorphism lifting.
+\end{theorem}
+
+\begin{corollary}[Global quadratic compatibility]\label{cor:global}
+In the second alternative of Theorem~\ref{thm:main}, if $h$ is odd, all bad semistable places give the same imaginary quadratic field $E=\Q(\sqrt{\delta_v})$ and $E\subset K^{\rm conn}$. The quotient $B$ is ordinary exactly at residue characteristics split in $E$, and every distinct-root quadratic in \eqref{eq:poly} has splitting field $E$. If $h$ is even, $\delta_v$ is a square in $\Q^\times$ at every such place. The condition $h$ odd is equivalent to $r-1$ being a power of two.
+\end{corollary}
+
+For $g=10$ the theorem concerns the toric rank six case left open by the Gajda--Hindry theorem \cite{GH}. The imaginary field is $\Q(\sqrt{-\det Q_v})$. For $g=126$ it concerns rank $70$ and $d=56$, again with $h$ odd. For arbitrary odd $r$, any failure of \eqref{eq:poly}, an intermediate Newton polygon, or (when the roots are distinct) failure of the Raynaud lifting condition proves the full symplectic alternative. The same conclusion holds if the rank or isotropy condition on the actual period logarithms fails. Likewise two differing discriminant squareclasses when $h$ is odd, or a nonsquare discriminant when $h$ is even, suffice. These are sufficient arithmetic conditions, not necessary conditions for the Mumford--Tate conjecture: an abelian variety with smaller actual Mumford--Tate group may satisfy the conjecture as well.
+
+\section{Classification and nilpotent structure}
+\begin{lemma}[The global alternatives]\label{lem:class}
+For the dimension and geometric endomorphism hypothesis of Theorem~\ref{thm:main}, either all $H_\ell$ are full symplectic similitude groups, or all geometric pairs have the exterior-power form in part (1).
+\end{lemma}
+\begin{proof}
+Faltings \cite{Faltings} gives absolute irreducibility of the faithful representation of $H_\ell$ (after connectedness) and reductivity. Apply Pink's Theorem 5.13 and Table 4.6 \cite{Pink}: at a density-one set of coefficient primes the geometric group is given by an absolutely irreducible symplectic strong Mumford--Tate pair. In that classification the simple tensor factors are isotypic, symplectic, and their number is odd. Our representation dimension $n=\binom{2r}{r}$ is not a nontrivial perfect power: a prime $r<a<2r$ exists by Bertrand's postulate and has valuation one in $n$. Also $a$ is odd, so $n$ is not a power of two. Hence there is a single simple tensor factor and the spin and half-spin alternatives are excluded. The two possibilities are the standard symplectic representation and the middle exterior power of type $A_{2r-1}$; the parameter is determined by the strictly increasing central binomial coefficients. The connected center is the scalar group, since it acts by scalars by absolute irreducibility and the cyclotomic multiplier is infinite. Pink's Corollary 3.8, Theorem 5.10 and the formal-character analysis immediately after Proposition 4.3 in \S4 give the same exterior-power pair at every coefficient prime when that alternative occurs: the type $A_{2r-1}$ case is unambiguous. If the full symplectic group occurs at one prime, the inclusion in $\MT$ gives equality at that prime and the full-symplectic independence argument in Pink's proof of Theorem 5.14, using Larsen--Pink, gives equality at every prime \cite{Pink,LPind}. This proves the dichotomy.
+\end{proof}
+
+Here and in the sequel work over an algebraically closed field of characteristic zero for the linear algebra, unless a field of definition is specified. Write $U$ for a $2r$-dimensional space with chosen volume form, $V=\la^r U$, $\rho$ for the exterior-power representation, and $\psi(x,y)=\operatorname{vol}(x\wedge y)$ for its alternating form. Denote the image of $\GL(U)$ by $H$. This includes the scalar center; its derived Lie algebra is $d\rho(\fs(U))$.
+
+\begin{lemma}[Rank-one source]\label{lem:rank}
+If $0\ne N\in\Lie H$ and $N^2=0$ on $V$, there exists a rank-one nilpotent $n\in\fs(U)$ with $N=d\rho(n)$.
+\end{lemma}
+\begin{proof}
+The isomorphism $d\rho:\mathfrak{gl}(U)\to\Lie H$ preserves Jordan decompositions. Nilpotence therefore gives a nilpotent $n\in\fs(U)$. Complete it to an $\mathfrak{sl}_2$-triple. The semisimple member has integer weights on $U$, symmetric under negation. At most $r$ are positive; the sum of the largest $r$ equals the sum of all positive weights, since there are enough zeros to fill if necessary. This is the maximal weight on $\la^r U$. On an $\mathfrak{sl}_2$-module the nilpotent raising operator has square zero precisely if all highest weights are at most one. Thus the sum of positive weights on $U$ is one, and $U$ has exactly one standard two-dimensional $\mathfrak{sl}_2$ summand, with all others trivial. Consequently $n$ has a single size-two Jordan block. Choose vectors $a,b$ and a complement $W$ so that
+\[
+ U=ka\oplus W\oplus kb,\quad n b=a,\quad n|_{ka\oplus W}=0,
+ \quad \dim W=2m.
+\]
+Writing $L=\im n=ka$ and $M=\ker n=ka\oplus W$, the exterior-power decomposition gives
+\begin{equation}\label{eq:graded}
+ \im N=a\wedge\la^m W,\qquad
+ V/\ker N\simeq b\wedge\la^m W,\qquad
+ \ker N/\im N=P\oplus R,
+\end{equation}
+where $P=\la^r W$ and $R=a\wedge b\wedge\la^{r-2}W$. Their dimensions are $s,s,d,d$, respectively. The labels $P,R$ are intrinsic given the standard $U$ model: $P$ is the image of $\la^r M$ and $R$ is the image of $L\wedge\la^{r-1}U$ in $\ker N/\im N$. In particular they are independent of the complements. These formulas also prove the rank assertion.
+\end{proof}
+
+\begin{lemma}[Normalizer and two pieces]\label{lem:normal}
+A linear map normalizing $d\rho(\fs(U))$ and the line $kN$ preserves the unordered pair $\{P,R\}$. It preserves both labels if its action on $\fs(U)$ is inner, and interchanges them otherwise. If $F_1\in H$ normalizes the line and acts by scalars $u_0,u_2$ on $\im N,V/\ker N$, respectively, it acts by scalars $\alpha,\beta$ on $P,R$, with $\alpha\beta=u_0u_2$.
+\end{lemma}
+\begin{proof}
+For inner action a normalizer is a scalar times $\rho(g)$ with $g\in\GL(U)$: this follows from the inner automorphisms of $\fs(U)$ and Schur's lemma. Normalization of $kn$ forces $g$ to preserve $L\subset M$, and hence both intrinsic pieces. For outer action let $*$ be the signed complement operator on $\la^r U$ in an ordered basis containing $a,W,b$. It implements negative transpose on $\fs(U)$, satisfies $*^2=-1$, and preserves the wedge pairing. Take $g_0(a)=b$, $g_0(b)=-a$, $g_0|_W=1$. Then $J=\rho(g_0)*$ commutes with $N$ and exchanges $P$ and $R$, by complementing basis subsets. Any outer normalizer differs from $J$ by an inner one.
+
+For the scalar assertion, lift $F_1$ to $g$ over the algebraic closure. Let $x,y$ be the actions on $L,U/M$, and $C$ the induced action on $M/L\simeq W$. The action on $\im N$ is $x\la^m C$. If $\la^m C$ is scalar, then $C$ preserves every $m$-plane, and therefore every line (intersect $m$-planes containing it). Thus $C=z\id$. The four actions on the spaces in \eqref{eq:graded} are
+\begin{equation}\label{eq:scalars}
+ u_0=xz^m,\quad u_2=yz^m,\quad
+ \alpha=z^r,\quad\beta=xyz^{r-2}.
+\end{equation}
+Their product relation follows from $m=r-1$. The unipotent off-diagonal entries of $g$ vanish on the indicated graded pieces. This proves the lemma.
+\end{proof}
+
+For $\ell\ne p$ the logarithm of inertia on $V_\ell$ gives a nonzero square-zero operator $N_\ell$ in $\Lie H_\ell$, of rank equal to the toric rank, with graded pieces of the three-step monodromy filtration given by the split lattice, $H^1(B)$, and the split torus \cite[Expos\'e IX]{SGA7}. This proves part (1) using Lemma~\ref{lem:rank}. An arithmetic/geometric Frobenius convention is chosen throughout so that its eigenvalues on $H^1(B)$ are the roots of the usual Weil polynomial, and the outer weights are $1$ and $q$ (equivalently, use geometric Frobenius on cohomology). It lies in $H_\ell$ after connectedness and normalizes the monodromy line. Lemma~\ref{lem:normal} then gives $\alpha\beta=q$ and \eqref{eq:poly}. The monic $d$th root of a polynomial, if it exists, is unique; since the characteristic polynomial is rational, so is the quadratic. Its roots are algebraic integers, hence its trace is integral. If the roots are distinct, their Weil absolute values imply that $\Q(\alpha)$ is imaginary quadratic: real roots would be equal or opposite with product $-q$, and the latter is excluded. The two $d$-dimensional eigenspaces are $P,R$. Their Galois permutation is exactly the diagram action by Lemma~\ref{lem:normal}, proving the last assertion of (4) for $\ell\ne p$.
+
+\section{The discriminant character}
+\begin{lemma}[Determinant of the quotient action]\label{lem:det}
+In the exterior-power model, the symmetric form
+\[
+ q_N(\bar u,\bar v)=\psi(Nu,v)\quad\text{on }V/\ker N
+\]
+is nondegenerate and, in the basis $b\wedge\la^m W$, is a nonzero scalar multiple of the middle wedge pairing on $W$. Its signed discriminant is a square over a split model. Suppose a linear normalizer of the Lie algebra and line $kN$ induces a similitude of $q_N$ on this quotient of factor $c^2$. After dividing the quotient action by $c$, its determinant is $1$ for inner action on the Lie algebra and $(-1)^h$ for outer action.
+\end{lemma}
+\begin{proof}
+The form is symmetric because $N$ is infinitesimally symplectic, and its radical is precisely $\ker N$ by nondegeneracy of $\psi$. In the given coordinates it pairs complementary $m$-subsets and no subset with itself. Thus it is a direct sum of $h$ hyperbolic planes, and its signed discriminant is square. For inner action the normalized quotient operator is $w\la^m C$ for some scalar $w$. Its being an isometry means $w^2\det C=1$. Its determinant is
+\[
+ w^{s}(\det C)^{\binom{2m-1}{m-1}}
+ =(w^2\det C)^h=1.
+\]
+In the outer case use $J$ of Lemma~\ref{lem:normal}. It is symplectic and commutes with $N$, so is an isometry of $q_N$. Its square on $V/\ker N$ is $1$: $*^2=-1$, $g_0$ is orthogonal of determinant one and commutes with $*$ in the exterior-power action, and $\rho(g_0)^2$ acts by $-1$ on $b\wedge\la^m W$. On each complementary-subset pair the induced matrix is off-diagonal with square $1$, hence determinant $-1$. The determinant is therefore $(-1)^h$. Composition with the inner case proves the claim. The choice between the two square roots $c$ is immaterial since $s$ is even.
+\end{proof}
+
+\begin{lemma}[Quadratic descent]\label{lem:descent}
+Let a characteristic-zero field carry an exterior-power pair, symplectic form, and nonzero square-zero $N$ as above. The local character of the signed discriminant of $q_N$ is the $h$th power of the diagram character.
+\end{lemma}
+\begin{proof}
+Choose an algebraic-closure identification of the pair with the standard split model, taking $N$ to the displayed rank-one model and the alternating form to its wedge form. The normalization of the form is possible by scalar rescaling of the isomorphism. Both reference tensors in the model are defined over the ground field. Transporting the semilinear descent operators to this model gives linear parts which normalize the Lie algebra, commute with $N$, and preserve the form. The determinant of their action on the quotient equals the character of the signed discriminant: if $S$ is a change-of-basis matrix between the given quotient form and the split hyperbolic reference form, the determinant of the linear part of a descent operator is $\det S/\gamma(\det S)$, up to inversion. This is the quadratic character of the determinant ratio, which is the signed discriminant class. Lemma~\ref{lem:det} computes the same character as the $h$th power of the inner/outer sign. This calculation is invariant under the choice of identification since conjugation does not change the diagram character.
+\end{proof}
+
+For $\ell\ne p$ the identification of $q_{N_\ell}$ with the rational polarized monodromy form, after choosing the Tate-line and tame-monodromy generators, is the monodromy pairing formula \cite[Expos\'e IX, \S\S9--10]{SGA7}. On cohomology rather than homology it is the dual form, transported via the polarization; determinant inversion and a common scalar do not alter the signed discriminant at even rank. In particular its class is $\delta_v$ over $\Q_\ell$. Lemma~\ref{lem:descent} proves \eqref{eq:delta} away from $p$. The argument at $p$ requires a semilinear refinement, which we give next rather than assuming independence of local forms at the bad coefficient prime.
+
+\section{Semistable tensor functor at the residue prime}\label{sec:p}
+Put $H_p=G_p(A)^\circ$, and restrict its representations to the local Galois group after the field extensions specified above. Every object of $\operatorname{Rep}_{\Q_p}(H_p)$ is a subquotient of sums of tensor constructions in $V_p,V_p^*$, because the representation is faithful. Hence these objects are semistable. The category of semistable representations is closed under these operations, and $\Dst$ is an exact tensor functor to filtered $(\varphi,N)$-modules \cite{Fontaine,CI}. Forgetting operators and filtration gives a fiber functor $\omega$ to $F_0$-vector spaces. Its tensor automorphism group $H_{\rm st}$ is an inner twist of $(H_p)_{F_0}$: the torsor of tensor isomorphisms to the usual fiber functor supplies the comparison over an algebraic closure. The tensor derivation $N$ belongs to $\Lie H_{\rm st}$, and $\varphi$ is a $\sigma$-semilinear tensor automorphism, where $\sigma$ is Witt Frobenius. In particular $\varphi^f\in H_{\rm st}(F_0)$, and $N\varphi=p\varphi N$.
+
+The Raynaud sequences for the Tate module, dualized, have successive pieces the dual of the period lattice, $H^1(B_F)$, and the cohomology of the torus. Coleman--Iovita's monodromy-pairing description identifies the image and kernel of $N$ with the first and second steps of this filtration, respectively \cite[\S\S2--3]{CI}. On $D=\Dst(V_p)$ the successive quotients are consequently
+\begin{equation}\label{eq:dst}
+ \im N\simeq F_0^{s},\quad
+ D_1:=\ker N/\im N\simeq\Dcris(H^1_{\mathrm{\acute et}}((B_F)_{\overline F},\Q_p)),
+ \quad D/\ker N\simeq\Dst(\Q_p(-1)^s).
+\end{equation}
+More explicitly, the outer pieces are the split weight-zero object with $\varphi=\sigma$, $\Fil^1=0$, and the split weight-two object with $\varphi=p\sigma$, $\Fil^1$ equal to the entire space over $F$. The filtration on $D_1\otimes F$ is the actual Hodge filtration of $B_F$. The rank and square-zero statements also follow from the nondegenerate monodromy pairing. Exactness includes strictness of the de Rham filtrations. This last fact is essential below.
+
+The polarization gives an alternating form valued in the Tate line, which we trivialize in $\Dst(\Q_p(-1))$ using its usual $\varphi=p\sigma$ basis. In this convention $q_N$ on the upper quotient has, in the split lattice coordinates, a matrix over $\Q_p$ with signed discriminant $\delta_v$ over $\Q_p$. Indeed the monodromy pairing formula of \cite[Theorem 3.1 in the arXiv version]{CI} is the $p$-adic analogue of the formula away from $p$, up to the conventional scalar normalization and rational duality just discussed. One can also see that the Gram matrix in these coordinates is fixed by $\sigma$: the identity $N\varphi=p\varphi N$ and the multiplier $p$ imply
+\begin{equation}\label{eq:semi}
+ q_N(\varphi x,\varphi y)=p^2\sigma(q_N(x,y)).
+\end{equation}
+The action on the upper quotient in lattice coordinates is $p\sigma$.
+
+\begin{proposition}[Diagram descent with Frobenius]\label{prop:semichar}
+Let $\epsilon_p$ be the diagram character of $H_p$. After identifying $D$ over $\overline{\Q}_p$ with the rank-one exterior-power model, the Galois operators over $F_0$ on the unordered pair $\{P,R\}$ act by $\epsilon_p|_{\operatorname{Gal}(\overline{\Q}_p/F_0)}$. For a lift $\tau\in\operatorname{Gal}(\overline{\Q}_p/\Q_p)$ of $\sigma$, the extension of $\varphi$ as a $\tau$-semilinear map acts on the pair by $\epsilon_p(\tau)$. In particular \eqref{eq:delta} holds also for $\ell=p$.
+\end{proposition}
+\begin{proof}
+The outer character is unchanged by an inner twist, giving the first assertion. To justify the second precisely, fix an isomorphism of the two tensor fiber functors over $\overline{\Q}_p$. The semilinear map induced by $\varphi$ on the base-changed functor is tensor natural. Transport it to the usual fiber functor and compose with the inverse of the coefficientwise $\tau$-semilinear action on that functor. The resulting linear natural tensor automorphism is an element of $H_p(\overline{\Q}_p)$. Thus the transported semilinear action on the group differs from its usual descent by an inner automorphism; its action on the Dynkin diagram is precisely $\epsilon_p(\tau)$. It normalizes the line of $N$ because of $N\varphi=p\varphi N$. Lemma~\ref{lem:normal} now gives both assertions about the two labels.
+
+For the discriminant, use a standard split rank-one model defined over $\Q_p$ and identify the quotient form with its split wedge form over the algebraic closure. As in Lemma~\ref{lem:descent}, let $S$ be the quotient change-of-basis matrix from the split lattice basis to the model. For $\gamma$ fixing $F_0$ the normalized quotient descent has determinant $\det S/\gamma(\det S)$. For $\tau$ lifting $\sigma$, the semilinear operator $\varphi/p$ on the upper quotient acts as coefficientwise $\tau$ in the lattice basis. Its transported linear part again has determinant $\det S/\tau(\det S)$. By \eqref{eq:semi} this part is an isometry, after removing the coefficient action; the unnormalized linear operator on $D$ normalizes the Lie algebra and monodromy line. Lemma~\ref{lem:det} applies with normalization factor $p$, computing its determinant on the normalized upper quotient as $\epsilon_p(\tau)^h$. The same calculation with normalization factor $1$ holds on the subgroup fixing $F_0$. Since $F_0/\Q_p$ is unramified cyclic, that subgroup and a lift of $\sigma$ generate the absolute Galois group modulo the subgroup, and agreement on them gives equality of the two characters on the entire group. This proves \eqref{eq:delta} at $p$ without assuming an $\ell$-independent rational form at exceptional primes.
+\end{proof}
+
+\section{The actual filtered middle cohomology}\label{sec:fil}
+The de Rham filtration on the fiber functor is an exact tensor filtration. After base change to an algebraic closure of $F$, it is split by a cocharacter of $(H_{\rm st})_F$, by the splitting theorem for filtered fiber functors \cite[Theorem 4.13]{Ziegler}. It has weights $0,1$ on $D$ because $A$ is an abelian variety. We now exploit the position of the filtration, not merely the multiset of weights.
+
+\begin{lemma}[Endpoint filtration]\label{lem:fil}
+For any cocharacter of the exterior-power image of $\GL(U)$ with weights $0,1$ on $V=\la^r U$ and both weights occurring, its weight-one space is either $L'\wedge\la^{r-1}U$ for a line $L'\subset U$, or $\la^r M'$ for a hyperplane $M'\subset U$. These two possibilities have distinct conjugacy classes of adjoint cocharacters, interchanged by the nontrivial diagram automorphism. If the weight-one space meets $\im N$ trivially, its induced filtration on $\ker N/\im N$ is exactly one of $P,R$.
+\end{lemma}
+\begin{proof}
+Lift a positive multiple of the cocharacter to $\GL(U)$, and divide its exponents by that multiple to get rational exponents $a_1\ge\cdots\ge a_{2r}$. Their pairwise differences are integers since the cocharacter maps to $\PGL(U)$. The weight width of $\la^r U$ is one, equal to $\sum_{i=1}^r(a_i-a_{r+i})$. It is at least $a_1-a_{2r}$, since one can choose two $r$-subsets differing only in these two indices. Thus the distinct exponents take exactly two values differing by one. If the higher one has multiplicity $j$, the width is $\min(j,2r-j)$, so $j=1$ or $2r-1$. The actual weight-one spaces have the indicated descriptions. In the adjoint group the classes are the two end fundamental coweights; they are distinct for $2r\ge6$ and duality exchanges them.
+
+If the space is $L'\wedge\la^{r-1}U$, then $L'$ cannot lie in $M=\ker n$: otherwise an $r$-plane of $M$ containing $L$ and $L'$ gives a nonzero vector in the intersection with $\im N$. Choose $b$ spanning $L'$ (scaling $a=nb$) and $W$ complementary to $L$ in $M$. In these coordinates the intersection with $\ker N$ is $a\wedge b\wedge\la^{r-2}W$, whose image is $R$. In the hyperplane case $M'$ cannot contain $L$, since then an $r$-plane of $M'\cap M$ containing $L$ would give the same contradiction. Choose $W=M'\cap M$, $b\in M'\setminus M$, $a=nb$. The intersection with $\ker N$ is then $\la^r W$, giving $P$. The intrinsic descriptions in Lemma~\ref{lem:rank} ensure these conclusions are independent of complements.
+\end{proof}
+
+Apply Lemma~\ref{lem:fil} to $D$. By \eqref{eq:dst} and strictness, $\Fil^1(D\otimes F)\cap(\im N\otimes F)=0$. The filtration on $D_1$ is induced by intersection with the kernel followed by quotient. Consequently
+\begin{equation}\label{eq:choice}
+ \Fil^1(D_1\otimes_{F_0}\overline F)=P\quad\text{or}\quad R.
+\end{equation}
+Both pieces have dimension $d$.
+
+\begin{proposition}[Newton polygon]\label{prop:newton}
+The abelian quotient $B$ is ordinary if $\epsilon_p$ is trivial and supersingular otherwise.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:normal} to $\varphi^f\in H_{\rm st}(F_0)$, using the scalar outer actions $1,q$ in \eqref{eq:dst}. The linear action on $P,R$ is scalar, say $\alpha,\beta$ with $\alpha\beta=q$. If $\epsilon_p$ is trivial, Proposition~\ref{prop:semichar} implies that both pieces descend to $F_0$ and are separately $\varphi$-stable. Each is therefore a subobject of the filtered crystalline module of $B_F$, with the induced filtration. By \eqref{eq:choice}, their Hodge numbers $t_H$ (sum of filtration indices with multiplicity) are $d$ and $0$ in some order. Weak admissibility gives $t_N\ge t_H$ on both, and equality on the total, so each has equality. Since their $\varphi^f$ actions are scalar, their slopes $t_N/d$ are $1$ and $0$. This is ordinary reduction.
+
+If $\epsilon_p$ is nontrivial, either an element fixing $F_0$ exchanges the labels, or a lift of $\sigma$ does. In the first case it exchanges the corresponding eigenvalues of the $F_0$-linear map $\varphi^f$; their $p$-adic valuations are equal because the valuation on the algebraic closure is Galois invariant. In the second case the semilinear extension of $\varphi$ commutes with the extended linear map $\varphi^f$ up to the coefficient action, or equivalently transports an eigenvector of eigenvalue $\alpha$ to one of eigenvalue $\tau(\alpha)$. Thus again the valuations are equal. More explicitly, the extension of the linear $\varphi^f$ commutes with the semilinear $\varphi$ because the two commute on $D$ and this equality extends semilinearly. With $\alpha\beta=q$, both slopes are $1/2$. This is precisely supersingular reduction. The argument also covers coincident eigenvalues.
+\end{proof}
+
+This argument is stronger than the Weil-polynomial calculation. A polynomial of the form $(X^2-tX+q)^d$ alone permits intermediate slopes and higher-dimensional simple isogeny factors, by Honda--Tate theory. It is the filtered tensor argument that rules them out here.
+
+\begin{corollary}[Elliptic isogeny factor]\label{cor:elliptic}
+Over the residue field used for split uniformization, $B$ is isogenous to $C^d$ for an elliptic curve $C$.
+\end{corollary}
+\begin{proof}
+If the two roots coincide, the common root is a rational algebraic integer $\alpha$ with $\alpha^2=q$; the corresponding Honda--Tate simple class has center $\Q$, quaternion division algebra ramified at $p$ and infinity, and dimension one. If they are distinct, the center is $E_B$, imaginary quadratic. In the ordinary case all local invariants of the endomorphism division algebra are zero because the slopes are $0,1$. In the supersingular case $p$ cannot split in $E_B$: otherwise both distinct roots lie in $\Q_p$, the two eigenspaces of $\varphi^f$ descend separately to $F_0$ and are individually $\varphi$-stable. Equation \eqref{eq:choice} and weak admissibility would force ordinary reduction. Thus in the supersingular distinct-root case the degree of the unique place over $p$ is two, so its Honda--Tate invariant is $2\cdot\tfrac12=0$ modulo integers. In both distinct-root cases the division algebra is the center, and the simple class has dimension one. The polynomial \eqref{eq:poly} and the Honda--Tate isogeny classification now give $B\sim C^d$ over $k_F$ \cite{Tatefinite,Waterhouse}.
+\end{proof}
+
+\section{Lifting genuine geometric endomorphisms}
+\begin{proposition}[Distinct-root lifting]\label{prop:lift}
+If $\alpha\ne\beta$ in \eqref{eq:poly}, specialization \eqref{eq:lift} is an isomorphism, and the abelian part $B_F$ of the Raynaud uniformization is isogenous over $F$ to a power of a CM elliptic curve.
+\end{proposition}
+\begin{proof}
+Use the crystalline realization of the special fiber $B$ and its comparison with $D_1$. For any endomorphism $u\in\End_{k_F}(B)$, its contravariant crystalline realization commutes with $\varphi$ and hence with $\varphi^f$. Because $\alpha\ne\beta$, the spaces $P,R$ are exactly the two eigenspaces, so the realization preserves each of them after algebraic closure. It preserves the actual Hodge filtration by \eqref{eq:choice}, and is therefore a morphism of filtered crystalline modules. By full faithfulness of crystalline comparison this gives a $G_F$-equivariant rational map on the first $p$-adic cohomology of $B_F$, or dually on its rational Tate module.
+
+For completeness, this step is not an invocation of an unrestricted local Tate theorem for abelian varieties. Apply Tate's full faithfulness for $p$-divisible groups over the complete discrete valuation ring $\mathcal O_F$ \cite{Tatep}. After multiplying by a power $p^a$ the rational Tate-module map is integral and lifts to an endomorphism of $\mathcal B[p^\infty]$. Compatibility of the crystalline realization with reduction identifies its reduction with the $p$-divisible-group map induced by $p^a u$; equality can be checked on the rational Dieudonn\'e module, which is faithful, and the integral homomorphism group is torsion-free. Serre--Tate deformation theory for homomorphisms now lifts $p^a u$ to an endomorphism of $\mathcal B$ (the algebraic lifting theorem is also stated in \cite[Appendix, A.2.3]{Serre}). Dividing by $p^a$ proves rational surjectivity. Injectivity of specialization on abelian-scheme homomorphisms follows from rigidity, or from faithfulness on a prime-to-$p$ Tate module over the trait. This proves \eqref{eq:lift} as an isomorphism of rational endomorphism algebras.
+
+By Corollary~\ref{cor:elliptic} and the distinct-root Honda--Tate computation the special algebra is $M_d(E_B)$. Its matrix idempotents and matrix units lift rationally, so Poincar\'e reducibility decomposes $B_F$ up to $F$-isogeny into $d$ mutually isogenous factors. They have dimension one and their endomorphism algebras contain $E_B$. Thus the factor is a CM elliptic curve over $F$ with that CM field. This proves the assertion in characteristic zero, rather than only for the special fiber.
+\end{proof}
+
+\begin{remark}[Why the scalar case is excluded]
+If $\alpha=\beta$, commuting with Frobenius does not force a special-fiber endomorphism to preserve either middle piece. A scalar $\varphi^f$ can have many endomorphisms that fail to preserve a given Hodge filtration. Thus the preceding lifting proof cannot be applied to all supersingular cases. A rational $p$-adic endomorphism preserving the filtration need not itself be the crystalline realization of a rational algebraic special-fiber endomorphism. This distinction cannot be removed by density of rational points in a local algebra.
+\end{remark}
+
+\section{The mixed periods: rank and isotropy}\label{sec:mixed}
+The preceding argument determines the filtration on the pure middle piece. The position of that filtration \emph{inside} the mixed object also imposes a constraint on actual period points. Let $G$ be the Raynaud extension of $B_F$ by $T$, and let $u:Y\to B_F(F)$ be the composite of the period embedding $Y\to G(F)$ and the projection $G\to B_F$. The abelian logarithm $\log_{B_F}:B_F(F)\to\Lie(B_F)$ is the unique homomorphism extending the formal logarithm on a sufficiently small open subgroup. It exists on all of $B_F(F)$ by multiplication into that subgroup. In a lattice basis of $Y$ and an $F$-basis of $\Lie(B_F)$ let $L_u$ be the $d\times s$ matrix with columns $\log_{B_F}(u(y_i))$. The notation $L_u$ is distinct from the line $L$ of Lemma~\ref{lem:rank}.
+
+\begin{proposition}[Mixed-period restriction]\label{prop:mixed}
+In the exterior-power alternative of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:log}
+ \rank_F L_u=h,\qquad L_u Q_v^{-1}L_u^{\mathsf T}=0.
+\end{equation}
+In particular the polarized monodromy form is hyperbolic over $F$. No distinct-root hypothesis is required. If these equations fail at a bad semistable place of a geometrically simple variety satisfying the other hypotheses, its connected monodromy is full symplectic.
+\end{proposition}
+\begin{proof}
+First work over an algebraic closure of $F_0$. By Lemma~\ref{lem:normal}, a lift to $\GL(U)$ of the linear $\varphi^f$ preserves the flag $L\subset M$ and acts on the three graded spaces of $U$ as $x,z\id,y$, with $xz^m=1$ and $yz^m=q$. The ratios $x/z=1/\alpha$, $y/z=\beta$, $x/y=1/q$ from \eqref{eq:scalars} show that these three eigenvalues are distinct: $\alpha,\beta$ have complex absolute value $\sqrt q>1$. Thus the lift is diagonalizable and we can choose $a,W,b$ in its eigenspaces, with $n b=a$. On $D$ this gives the decomposition into the three Frobenius weights
+\[
+ D=D_0\oplus D_{\rm mid}\oplus D_2,\qquad
+ D_0=\im N,\quad D_{\rm mid}\simeq D_1,\quad D_2\simeq D/\ker N.
+\]
+In this formula the bottom and top are the eigenspaces of $\varphi^f$ for $1,q$, and the middle has eigenvalues $\alpha,\beta$. The three summands are consequently defined over $F_0$, independent of the chosen standard coordinates, and their decomposition is also valid when $\alpha=\beta$. In particular $\ker N=D_0\oplus D_{\rm mid}$.
+
+Let $J_1=\Fil^1(D_1\otimes_{F_0}F)$. Strictness gives that $\Fil^1(D\otimes F)\cap(\ker N\otimes F)$ is the graph of an $F$-linear map
+\[
+ C:J_1\longrightarrow D_0\otimes F=\operatorname{Hom}(Y,F),
+\]
+using the splitting just specified. We calculate it in the fixed Frobenius coordinates (not coordinates chosen to simplify the Hodge filtration). By Lemma~\ref{lem:fil} there are two cases.
+
+If the filtration is the line-high one, its line is transverse to $M$, and has a generator $b+w+t a$ with $w\in W$. Its intersection with the kernel of $N$ is
+\[
+ a\wedge(b+w+t a)\wedge\la^{r-2}W.
+\]
+This follows by writing $U=M\oplus\langle b+w+t a\rangle$ and using that the kernel of wedging by $a$ on $\la^{r-1}M$ is $a\wedge\la^{r-2}M$. The middle projection is $R$, and the bottom component of the graph is $a\wedge w\wedge u$ on a vector $u\in\la^{r-2}W$, with the same overall sign convention on both components. If $w=0$ this map is zero. Otherwise its rank is $\binom{2m-1}{m-1}=h$ (choose a basis beginning with $w$). Its image, after removing $a$, is a totally isotropic subspace for the middle wedge form on $\la^m W$, since all of its vectors have a common exterior factor $w$.
+
+If the filtration is the hyperplane-high one, the hyperplane $M'$ is transverse to $L=ka$. Its intersection with $M$ is the graph of a functional $\lambda:W\to k$, namely $\{u+\lambda(u)a:u\in W\}$. Complete this to $M'$ by a vector $b+t a$ (subtract a vector of the graph to remove its $W$ component). Since $N$ acts injectively on the summand of $\la^r M'$ containing this last vector, the kernel intersection is exactly $\la^r(M'\cap M)$. Its projection is $P$, and its bottom component is, up to a fixed sign, $a\wedge\iota_\lambda$ on $\la^r W$, where $\iota_\lambda$ is contraction. If $\lambda=0$ this is zero; otherwise its image after removing $a$ is $\la^m(\ker\lambda)$, of dimension $\binom{2m-1}{m}=h$. This is totally isotropic because $\ker\lambda$ has dimension $2m-1$.
+
+The form on $D_0$ used in both calculations is the form transported from $q_N$ by the isomorphism $N:D/\ker N\to D_0$, i.e.
+\[
+ (Nx,Ny)_0=\psi(Nx,y).
+\]
+It is, in the lattice dual coordinates, a nonzero scalar multiple of $Q_v^{-1}$. Indeed, identify the torus character space rationally with $Y\otimes\Q$ via the polarization. Then $N$ is the map $Y\otimes F\to\operatorname{Hom}(Y,F)$ induced by the monodromy pairing (up to the scalar used to normalize $N$). The form $q_N$ in the source coordinates is proportional to $Q_v$, by the polarized Poincar\'e pairing formula used above. Transporting it by this isomorphism gives the inverse form, up to scalar. Consequently the rank of $C$ is zero or $h$, and its image is totally isotropic for $Q_v^{-1}$. Rank and isotropy descend from the algebraic closure to $F$.
+
+We now identify $C$ with the transpose of the matrix of actual period logarithms; this is the geometric part of the argument. In the description of the semistable comparison by Coleman--Iovita \cite[\S2(ii), Theorem 2.1, and Chapter II in the arXiv version]{CI}, the projection $H^1_{\rm dR}(A_F)\to\operatorname{Hom}(Y,F)$ is the splitting $I_{\log}$ used to define their Frobenius operator. Their comparison theorem identifies it with the bottom Frobenius projection, since the other Frobenius eigenvalues are different from $1$. For a class represented by a global invariant differential, the splitting evaluates the normalized additive primitive of its pullback to the universal vectorial extension on the period lattice. On $\Fil^1\cap\ker N$ the differential has zero restriction to $T$ by the monodromy residue formula of \cite[\S2(i)]{CI}. On $G$ it is therefore the pullback of the corresponding invariant differential $\omega\in H^0(B_F,\Omega^1)$; this follows from the exact Lie sequence of the extension. Its primitive on the vectorial extension is the pullback of $z\mapsto\langle\omega,\log_{B_F}(z)\rangle$, which has the required derivative and zero restriction to the torus, so equals the Coleman--Iovita primitive by their uniqueness theorem. We obtain
+\[
+ C(\omega)(y)=\langle\omega,\log_{B_F}(u(y))\rangle.
+\]
+Changing the convention for the boundary map changes at most an overall sign; changing the toric logarithm branch has no effect on this formula because the differential vanishes along the torus. Thus $C$ has matrix $L_u^{\mathsf T}$ in the dual bases, and the asserted isotropy equation follows.
+
+Finally suppose $C=0$. The kernel of the logarithm on the compact group $B_F(F)$ is torsion: a sufficiently small open subgroup has injective logarithm and finite index, and multiplication into it proves the assertion. Since $Y$ is finitely generated there is an integer $b_0>0$ with $b_0u(Y)=0$. The surjective analytic homomorphism $G^{\rm an}\to B_F^{\rm an}$ given by the projection followed by $[b_0]$ kills $Y$ and descends through $A_F^{\rm an}=G^{\rm an}/Y$ to a surjective analytic homomorphism $A_F^{\rm an}\to B_F^{\rm an}$. Both varieties are proper; rigid analytic GAGA makes this an algebraic homomorphism. Since $0<d<g$, this contradicts absolute simplicity. Here geometric simplicity is preserved under extension from $\overline K$ to an algebraically closed extension of $F$: homomorphisms of abelian varieties are invariant under algebraically closed field extensions. Thus $C\ne0$, proving \eqref{eq:log}. An $h$-dimensional totally isotropic subspace in a nondegenerate $2h$-dimensional form makes that form hyperbolic, completing the proof.
+\end{proof}
+
+For $r=3$ the conclusion is a rank-three $4\times6$ logarithm matrix with $L_u Q_v^{-1}L_u^{\mathsf T}=0$. It is a constraint on the mixed uniformization, not only on the isogeny class of $B$. The image of $C$ cannot descend to a totally real number field inside $F$: $Q_v^{-1}$ is positive definite at each real embedding of such a field. This does not contradict its existence over $F$, a nonarchimedean field. In particular a rank deficiency over $F$ cannot be replaced by a rational dependence of the period points, and the mixed Raynaud data of an abelian variety over a number field are not known in general to have coordinates in the algebraic numbers. A local logarithm relation alone does not allow application of a global analytic subgroup theorem to the period points.
+
+\section{Global compatibility and exclusion of the exceptional group}
+\begin{proof}[Proof of Corollary~\ref{cor:global}]
+The character identity \eqref{eq:delta} holds at every rational coefficient prime by Lemma~\ref{lem:descent} and Proposition~\ref{prop:semichar}. If $h$ is odd, positive definiteness of $Q_v$ makes $\delta_v$ negative, so it defines an imaginary quadratic field. Any two such squareclasses have the same local quadratic character at every prime and hence are equal (alternatively, Chebotarev applied to their quotient character suffices). If $h$ is even, all finite-prime local characters of $\delta_v$ are trivial, hence the rational squareclass is trivial. Legendre's formula gives $v_2\binom{2m}{m}$ equal to the number of ones in the binary expansion of $m$, so $h$ is odd exactly for powers of two.
+
+For $h$ odd let $E$ denote the common field. The local equality $\epsilon_p=\chi_{E,p}$ and Proposition~\ref{prop:newton} give the split-prime criterion. If the roots of \eqref{eq:poly} are distinct, the diagram character calculation away from $p$ identifies the local characters of $E_B$ and $E$ at all primes except possibly $p$. Chebotarev again proves equality of the fields.
+
+Finally suppose $E\not\subset K^{\rm conn}$. In a common normal closure of these fields there is an automorphism fixing the specified copy of $K^{\rm conn}$ but nontrivial on $E$. Chebotarev produces arbitrarily large rational primes $\ell$ whose Frobenius is conjugate to it. Such a prime admits a residue-degree-one prime of $K^{\rm conn}$ (the permutation action on embeddings has a fixed point) and is inert in $E$. Choose it unramified in the fields and of good reduction, so the completion of $K^{\rm conn}$ at that prime is $\Q_\ell$. The de Rham fiber functor on $\operatorname{Rep}(H_\ell)$, over this completion, has an exact tensor filtration and its unfiltered group is an inner twist of $H_\ell$. A filtration defined over the ground field has a Galois-stable conjugacy class of splitting cocharacters: two splittings are conjugate by the unipotent radical of the filtration stabilizer, by the filtered-functor splitting theorem \cite{Ziegler}. On the faithful representation these weights are $0,1$, hence by Lemma~\ref{lem:fil} the adjoint class is an endpoint class of type $A_{2r-1}$. The nontrivial diagram action at an inert prime exchanges the two endpoint classes, and neither is stable. Inner twisting does not change this action. This contradiction proves $E\subset K^{\rm conn}$.
+\end{proof}
+
+Theorem~\ref{thm:main} now follows from the classification, the monodromy lemmas, Propositions~\ref{prop:semichar}, \ref{prop:newton}, \ref{prop:lift}, \ref{prop:mixed}, and Corollary~\ref{cor:elliptic}. In particular, in dimension ten a connectedness field with a real embedding, together with any place of bad semistable reduction, rules out the exterior-cube alternative. This claim is about $K^{\rm conn}$, not about a possibly smaller original field $K$. If $K$ is totally real but the connectedness field is not, the argument does not automatically apply.
+
+\section{Connection to quartic descent; limitations and checks}
+Let $\mathfrak h_\ell=\Lie(H_\ell^{\dd})$. The trace-orthogonal projector of $\mathfrak{sp}(V_\ell)$ onto $\mathfrak h_\ell$ is a canonical invariant tensor. Its invariance under $\MT(A)_{\Q_\ell}$ gives normality of $\mathfrak h_\ell$ in the Mumford--Tate Lie algebra. Equality of endomorphism centralizers and of connected centers \cite{Faltings,Vasiu} then forces equality of the groups (the trace pairing is nondegenerate on each simple ideal, and a complementary Mumford--Tate ideal would centralize $H_\ell$, hence by the endomorphism theorem would centralize $\MT$). This observation was the subject of earlier notes; the fourth-moment mechanism is classical, e.g. \cite{GT}, and is not claimed as new here. For $r=3$ the exterior-cube subgroup has an extra symmetric quartic invariant, the classical Hitchin quartic \cite{Hitchin}, relative to $\Sp_{20}$. It is an abstract obstruction, not a counterexample to the conjecture for any one $A$.
+
+The implication achieved here is different:
+\[
+ \begin{gathered}
+ \text{proper monodromy}\ \Longrightarrow\ \text{rank-one standard nilpotent}\\
+ \Downarrow\\
+ \text{quadratic, filtered and mixed-period restrictions on the Raynaud uniformization.}
+ \end{gathered}
+\]
+Violating a boundary restriction proves full symplectic monodromy and hence descends the projector in those cases. This is not a new tensor-invariant criterion restating the conjecture: the restrictions involve a rational lattice pairing, a Newton polygon, the actual mixed period logarithms, and, in the distinct-root case, geometric characteristic-zero endomorphisms of the local abelian part. The theorem uses no assumed Hodge or Tate conjecture in higher codimension.
+
+The following limitations were checked in developing the argument.
+\begin{itemize}
+\item A polynomial power is insufficient by itself to prove an elliptic-power isogeny. The slope proof at the residue characteristic is needed. At that prime it is incorrect to apply the tame-inertia formula as if $\ell\ne p$; the semistable comparison and Frobenius descent replace it.
+\item A rational form interpolating the $\ell$-adic groups up to conjugacy does not give an embedded rational projector in Betti cohomology. Nor does a de Rham cocharacter of the same weights establish compatibility with the actual complex Hodge morphism. The tensor torsor in \S\ref{sec:p} is local and does not provide such compatibility.
+\item Lifting the abstract standard $2r$-dimensional representation is not an available abelian construction: the exterior-power quotient has a central kernel, so the standard representation is not a representation of the given group. Even a geometric lift of a Galois representation to a covering group, if available, would need a new theorem realizing it by an abelian motive, not just formal Hodge--Tate weights. No such theorem is used here.
+\item The Raynaud abelian part is a genuine abelian variety over a local field, not generally a globally defined abelian factor of $A$. Its endomorphisms do not automatically act on the full mixed uniformization, much less on $A$ globally. In the supersingular scalar-Frobenius case the endomorphism lifting argument fails exactly at preservation of the Hodge filtration. In the distinct-root case it succeeds but only for the good-reduction abelian part.
+\item No boundary information is obtained when $A$ has potentially good reduction everywhere. Nor does satisfaction of all the restrictions imply Mumford--Tate equality. The second monodromy alternative can be compatible with an actual smaller Mumford--Tate group; Pink's Theorem 5.15 proves equality when the Hodge group is already of the relevant unambiguous type. The issue is excluding a mismatch for the same variety, not excluding that representation altogether. Other dimensions and endomorphism types, including the spin exceptions, remain outside the theorem.
+\end{itemize}
+
+\paragraph{Remaining problem.} To progress from these boundary constraints to a general proof one needs to promote the local two-piece filtration and the maximal isotropic logarithmic subspace of the mixed object, or a compatible family of their induced quartics, to a rational Hodge tensor of the \emph{generic} abelian variety. One concrete next target is to prove an algebraization or descent theorem for the full Raynaud 1-motive (lattice, extension classes, and monodromy pairing) with its exterior-power tensor, compatible with the actual Betti realization. Lifting endomorphisms of its pure abelian part by itself does not prove that assertion. The rank and isotropy equations of Proposition~\ref{prop:mixed} give local constraints on the missing mixed extension, but do not provide a rational identification of the spinor or exterior-power model with the actual Betti lattice. The potentially-good-everywhere case needs another source of geometric control. We leave these as gaps, not conjectural steps silently used in the proofs.
+
+\paragraph{Priority and recent literature.} The group and toric-rank alternatives are due to Pink and Gajda--Hindry; Grothendieck, Fontaine, Coleman--Iovita, Tate, and Serre--Tate supply the geometric and comparison tools used here. Pink also interpolates the diagram action at almost all coefficient primes (Proposition 6.15 and the proof of Theorem 5.13 in the non-ambiguous case). That rational-form result is not claimed here as new. The specific additional statements are the realization of the diagram character by the signed discriminant of the actual toric pairing (including the residue prime), the filtered middle-piece constraint and its Newton and endomorphism-lifting consequences, the connectedness-field restriction, and the mixed-period rank and isotropy formula. A targeted literature check (including searches for the exceptional toric rank, monodromy pairing discriminant, Raynaud quotient and Newton polygon) did not identify an exact earlier statement of this combination. This is not a comprehensive priority claim. The November 2026 Broe--Jiang announcement concerns positive-characteristic abelian fourfolds \cite{BJ}; it does not identify the characteristic-zero generic tensors of an abelian tenfold. The August 2026 Tang--Zou work explicitly distinguishes the still-open general abelian case \cite{TZ}; the October 2026 Ito--Zou work addresses the remaining hyper-K\"ahler semisimplicity problem \cite{IZ}. Neither theorem treats the general abelian case. Recent claims on finite-field or CM cycles are not needed in the proof. The December 2026 Chen manuscript reports the implication from Mumford--Tate to Ogus, not a general converse \cite{Chen}. No reliance is placed on its claims. Expert review of the new argument, particularly the semilinear descent step, the characteristic-zero lifting and the identification with the mixed period logarithms, is still needed.
+
+\paragraph{AI assistance and status.} This research note was generated with substantial AI assistance in mathematical exploration, literature checking, proof construction, adversarial checking and \LaTeX{} drafting in a regular ChatGPT conversation. The two email addresses are supplied solely as the requested contact byline; no assertion of independent human authorship or verification is made. The note is not a claimed proof of MathDB \#332879 in general and has not been submitted or posted. Earlier projector notes are preserved separately.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{MathDB} MathDB, problem 332879, \emph{The Mumford--Tate conjecture for abelian varieties}. \url{https://mathdb.com/p/332879/the-mumford-tate-conjecture-for-abelian-varieties}.
+\bibitem{Sponsor} The Justin Sun Prize, MathDB pilot problem register, JSP-001048. \url{https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md}.
+\bibitem{Pink} R. Pink, $\ell$-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture, \emph{J. Reine Angew. Math.} \textbf{495} (1998), 187--237. \url{https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf}.
+\bibitem{GH} W. Gajda and M. Hindry, Remarks on a theorem of Pink in presence of bad reduction (2023), \href{https://arxiv.org/abs/2307.10140}{arXiv:2307.10140}.
+\bibitem{Deligne} P. Deligne, Hodge cycles on abelian varieties, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, LNM 900, Springer (1982), 9--100.
+\bibitem{Faltings} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern, \emph{Invent. Math.} \textbf{73} (1983), 349--366.
+\bibitem{Vasiu} A. Vasiu, Some cases of the Mumford--Tate conjecture and Shimura varieties, \emph{Indiana Univ. Math. J.} \textbf{57} (2008), 1--75.
+\bibitem{LPconn} M. Larsen and R. Pink, A connectedness criterion for $\ell$-adic Galois representations, \emph{Israel J. Math.} \textbf{97} (1997), 1--10.
+\bibitem{LPind} M. Larsen and R. Pink, Abelian varieties, $\ell$-adic representations, and $\ell$-independence, \emph{Math. Ann.} \textbf{302} (1995), 561--579.
+\bibitem{SGA7} A. Grothendieck, Mod\`eles de N\'eron et monodromie, in \emph{SGA 7 I}, Expos\'e IX, LNM 288, Springer (1972), 313--523.
+\bibitem{CI} R. Coleman and A. Iovita, The Frobenius and monodromy operators for curves and abelian varieties, \emph{Duke Math. J.} \textbf{97} (1999), 171--215. \href{https://arxiv.org/abs/math/9701229}{arXiv:math/9701229}.
+\bibitem{Fontaine} J.-M. Fontaine, Repr\'esentations $p$-adiques semi-stables, in \emph{P\'eriodes $p$-adiques}, Ast\'erisque \textbf{223} (1994), 113--184.
+\bibitem{Ziegler} P. Ziegler, Graded and filtered fiber functors on Tannakian categories, \emph{J. Inst. Math. Jussieu} \textbf{14} (2015), 87--130. \href{https://arxiv.org/abs/1111.1981}{arXiv:1111.1981}.
+\bibitem{Tatefinite} J. Tate, Endomorphisms of abelian varieties over finite fields, \emph{Invent. Math.} \textbf{2} (1966), 134--144.
+\bibitem{Waterhouse} W. C. Waterhouse, Abelian varieties over finite fields, \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{2} (1969), 521--560.
+\bibitem{Tatep} J. Tate, $p$-divisible groups, in \emph{Proceedings of a Conference on Local Fields, Driebergen 1966}, Springer (1967), 158--183.
+\bibitem{Serre} J.-P. Serre, \emph{Abelian $\ell$-adic representations and elliptic curves}, Benjamin (1968); see the appendix on lifting endomorphisms, A.2.3.
+\bibitem{GT} R. M. Guralnick and P. H. Tiep, Decompositions of small tensor powers and Larsen's conjecture, \emph{Represent. Theory} \textbf{9} (2005), 138--208.
+\bibitem{Hitchin} N. Hitchin, The geometry of three-forms in six dimensions, \emph{J. Differential Geom.} \textbf{55} (2000), 547--576.
+\bibitem{BJ} M. Broe and R. Jiang, The Tate conjecture for abelian fourfolds (23 November 2026), \href{https://arxiv.org/abs/2611.30237}{arXiv:2611.30237}; see the abstract for scope.
+\bibitem{TZ} Z. Tang and H. Zou, Monodromy rank and the semisimple Mumford--Tate conjecture for hyper-K\"ahler varieties (2026), \url{https://www.math.uni-bielefeld.de/~hzou/papers/mthk/}, \S1.1.
+\bibitem{IZ} K. Ito and H. Zou, Semisimplicity, purity and Mumford--Tate conjecture for hyper-K\"ahler varieties (6 October 2026), \href{https://arxiv.org/abs/2610.07890}{arXiv:2610.07890}.
+\bibitem{Chen} S. Chen, The Mumford--Tate and Ogus conjectures (2 December 2026), \url{https://hexagonmath.org/pdf/2612.00182v1}; cited only for its stated direction of implication.
+\end{thebibliography}
+\end{document}
