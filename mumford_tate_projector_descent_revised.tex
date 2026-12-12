@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Lie projectors and isotypic obstructions to Mumford--Tate equality}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Hdg}{Hdg}
+\DeclareMathOperator{\Tate}{Tate}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\fs}{\mathfrak s}
+\newcommand{\fsp}{\mathfrak{sp}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\la}{\bigwedge}
+\newcommand{\dd}{\mathrm{der}}
+\newcommand{\id}{\mathrm{id}}
+\title{Lie projectors and isotypic obstructions to Mumford--Tate equality\\[3pt]\large Revised degree-four criterion and exterior-cube realization}
+\author{\small\texttt{admin@cosmosgeek.org}\quad\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 \quad\textbar\quad Revised research note (not a claimed solution)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We revisit a degree-four criterion for the Mumford--Tate conjecture for abelian varieties over number fields. The inverse trace tensor on the derived monodromy Lie algebra is a potentially Tate class, whose Hodge invariance is equivalent to equality of the groups by the known endomorphism and center theorems. The underlying fourth-moment mechanism is classical. We prove a refinement: assuming agreement of just the $(2,2)$ K\"unneth component on the square, every simple derived monodromy ideal acting on two distinct isotypic constituents, or on a constituent with multiplicity at least two or a distinct polarization-dual constituent, is normalized by the Mumford--Tate group. The remaining obstruction consists of symmetric quartics attached to simple ideals supported only on a multiplicity-one self-dual constituent. For abelian varieties these can arise only on multiplicity-one geometric type I simple isogeny factors. We retain the abstract exterior-cube example, whose codimension-two invariant defect on $m$ powers is $\binom m4$, and construct a rational unitary form occurring as the Mumford--Tate group of an actual number-field abelian tenfold. The same defect occurs between Hodge spaces of two different tenfolds, both satisfying the conjecture; no mismatch for a single variety is shown. We distinguish rational descent from Hodge descent, identify the established priority overlap, and give the precise remaining arithmetic conditions. The general conjecture is not solved.
+\end{abstract}
+
+\section{Problem and established input}
+Let $A/K$ be a positive-dimensional abelian variety over a number field embedded in $\mathbb C$, and set $V_B=H_1(A(\mathbb C),\Q)$, $k=\Q_\ell$ and $V=V_B\otimes_\Q k$. Betti--\'{e}tale comparison identifies $V$ with the rational Tate module. Write
+\[
+G=\MT(A)_k,\qquad H=G_\ell(A)^\circ.
+\]
+The registered problem MathDB \#332879, JSP-001048 \cite{MathDB,Sponsor}, asks for $H=G$ for every $K,A,\ell$, as embedded groups under this comparison. The zero-dimensional case is trivial. A polarization defines a nondegenerate alternating pairing $\psi$ with values in the Tate line; after choosing a basis of this line, $G$ and $H$ lie in $\GSp(V,\psi)$ with multiplier character $\chi$. The line $k(\chi)$ is the Tate line $\Q_\ell(1)$ on the Galois side. The dual $V^*$ is first cohomology.
+
+We use the following established arithmetic facts:
+\begin{enumerate}
+\item Deligne's absolute Hodge theorem gives $H\subseteq G$; both groups are connected reductive (on the arithmetic side, by Faltings' semisimplicity theorem). See \cite{Deligne,Faltings,Pink}.
+\item The centralizers agree as subalgebras of $\End_k(V)$:
+\begin{equation}\label{eq:endo}
+\End_H(V)=\End_G(V)=\End_{\bar K}(A)\otimes_\mathbb Z k.
+\end{equation}
+For $H$, apply Faltings after extending $K$ so the monodromy is connected and all geometric endomorphisms are defined. For $G$, rational Hodge endomorphisms of $H_1$ are precisely rational endomorphisms of the complex abelian variety; such endomorphisms descend to $\bar K$. See \cite[\S5]{Pink}.
+\item The connected centers coincide as embedded subgroups:
+\begin{equation}\label{eq:center}
+Z(H)^\circ=Z(G)^\circ.
+\end{equation}
+This is the center theorem of Vasiu \cite[Theorem 1.3.1]{Vasiu}, also presented for abelian motives in \cite{Commelin}.
+\end{enumerate}
+Finite extension of $K$ does not change $H$. Indeed the image of a finite-index subgroup has Zariski closure of finite index in the original algebraic monodromy group, hence the same identity component. We use potential Tate classes, not necessarily those defined over the original field. For $m\geq1$ let
+\[
+\begin{split}
+\Hdg^2(A^m)&=H^4(A(\mathbb C)^m,\Q(2))\cap H^{0,0},\\
+\Tate^2_\ell(A^m)&=\bigcup_{L/K\,\mathrm{finite}}
+ H^4_{\mathrm{\acute et}}(A^m_{\bar K},k(2))^{\operatorname{Gal}(\bar K/L)}.
+\end{split}
+\]
+The first expression denotes the rational subspace of Hodge type $(0,0)$ after twisting, and the second is a vector space equal to the $H$-invariant subspace. The equality follows by passing to a finite extension with connected monodromy and using Zariski density. Under comparison, $\Hdg^2(A^m)\otimes k$ is the $G$-invariant subspace. Thus the inclusion of Hodge into potential Tate classes is established. These facts also show that the comparisons below concern the actual embedded spaces, not arbitrary isomorphic spaces.
+
+\section{A single canonical Lie projector}\label{sec:projector}
+We first work over an arbitrary characteristic-zero field $k$. Let $H\subseteq G\subseteq \GSp(V,\psi)$ be connected reductive groups satisfying
+\begin{equation}\label{eq:hyp}
+\End_H(V)=\End_G(V),\qquad Z(H)^\circ=Z(G)^\circ.
+\end{equation}
+Let $\fh=\Lie H$, $\fg=\Lie G$, $\fs=\Lie(H^{\dd})=[\fh,\fh]$ and $\mathfrak p=\fsp(V,\psi)$. In particular $\fs\subseteq\mathfrak p$, since a character is trivial on the derived group.
+
+\begin{lemma}[Trace projector]\label{lem:trace}
+The trace form $B(X,Y)=\tr_V(XY)$ on $\mathfrak p$ and its restriction to $\fs$ are nondegenerate. There is a canonical $H$-equivariant projector $P_H:\mathfrak p\to\fs$ along $\fs^{\perp_B}$. Under $B$, it is represented by a symmetric tensor
+\[
+C_H=\sum_i X_i\otimes X^i\in\Sym^2(\mathfrak p),
+\]
+where $X_i,X^i$ are trace-dual bases of $\fs$. For $\fs=0$ use $C_H=0$.
+\end{lemma}
+\begin{proof}
+Nondegeneracy can be checked over an algebraic closure. In any faithfully represented semisimple Lie algebra arising from a semisimple algebraic subgroup, $B$ is invariant under brackets. Distinct simple ideals are mutually orthogonal: an element of a simple ideal is a sum of brackets in that ideal, which commutes with any other ideal. On each simple ideal the radical of $B$ is an ideal. Choose a nonzero cocharacter of a maximal torus of the corresponding almost simple algebraic factor. Its differential $X$ has integral eigenvalues $a_i$ on $V$, not all zero by faithfulness. Consequently $\tr_V(X^2)=\sum_i a_i^2$ is a nonzero integer in characteristic zero. Thus the radical on that simple ideal is zero. This proves both assertions (and the zero case is vacuous). The orthogonal direct sum defines the projector over $k$; conjugation preserves the form and $\fs$, giving $H$-equivariance. The identification $X\otimes Y\mapsto (Z\mapsto X B(Y,Z))$ identifies the indicated tensor with the projector. Symmetry follows from symmetry of the inverse Gram matrix.
+\end{proof}
+
+\begin{theorem}[Projector rigidity]\label{thm:rigidity}
+Under \eqref{eq:hyp}, $H=G$ if and only if $C_H$ is fixed by $G$.
+\end{theorem}
+\begin{proof}
+If the groups agree, the claim follows from Lemma~\ref{lem:trace}. Conversely, invariance of $C_H$ is equivalent to $G$-equivariance of $P_H$. Its image $\fs$ is then stable under $G$, hence an ideal in $\fg$. The reductive Lie algebra $\fg$ is the direct sum of its center and its semisimple derived algebra. As $\fs\subseteq[\fg,\fg]$ is an ideal, choose the complementary sum $\mathfrak j$ of simple ideals in $[\fg,\fg]$ after extending scalars to an algebraic closure, so $[\fg,\fg]=\fs\oplus\mathfrak j$.
+
+By equality of connected centers, $\fh=\Lie Z(G)^\circ\oplus\fs$. Every $X\in\mathfrak j$ therefore commutes with $\fh$ and, by connectedness, with $H$. (The closed stabilizer of $X$ contains the Lie algebra of $H$, so contains $H$.) Equality of centralizers, which is preserved by scalar extension, implies that $X$ commutes with $G$. Differentiating gives $X\in Z(\fg)$. But $\mathfrak j\cap Z(\fg)=0$. Hence $\mathfrak j=0$ and $\fh=\fg$. The connected closed inclusion then has equal dimension and is equality. The argument descends to $k$.
+\end{proof}
+
+To translate $C_H$ into cohomological tensors, note the $\GSp(V,\psi)$-equivariant isomorphism
+\begin{equation}\label{eq:sp}
+\mathfrak p\longrightarrow \Sym^2(V^*)\otimes k(\chi),\qquad
+ X\longmapsto [(v,w)\mapsto\psi(Xv,w)].
+\end{equation}
+The form is symmetric because $X\in\mathfrak p$. The map is injective and surjective by nondegeneracy of $\psi$; equivariance follows from the multiplier identity. Let $T_H$ be the image of $C_H$ under the tensor square of \eqref{eq:sp}. Then
+\begin{equation}\label{eq:T}
+T_H\in\left(\Sym^2(\Sym^2 V^*)\otimes k(\chi^2)\right)^H
+\subseteq\left((V^*)^{\otimes4}\otimes k(\chi^2)\right)^H.
+\end{equation}
+Here the symmetric powers are realized as symmetric tensors, using characteristic zero. In the abelian setting the multiplier twist is exactly $k(2)$.
+
+\begin{theorem}[Fourth-power detection]\label{thm:four}
+For every $A/K$ and $\ell$ as above,
+\begin{equation}\label{eq:four}
+G_\ell(A)^\circ=\MT(A)_k
+\quad\Longleftrightarrow\quad
+\Tate^2_\ell(A^4)=\Hdg^2(A^4)\otimes_\Q k.
+\end{equation}
+In fact it suffices that the single class $T_H$, in K\"unneth multidegree $(1,1,1,1)$, belongs to the right-hand space.
+\end{theorem}
+\begin{proof}
+For abelian varieties cohomology is the exterior algebra on first cohomology. The K\"unneth component of $H^4(A^4)(2)$ of multidegree $(1,1,1,1)$ is $(V^*)^{\otimes4}\otimes k(\chi^2)$, compatibly with both actions. By \eqref{eq:T}, $T_H$ is a potential Tate class. If the spaces in \eqref{eq:four} agree, or merely $T_H$ belongs to the Hodge span, it is $G$-invariant. Theorem~\ref{thm:rigidity} applies using \eqref{eq:endo}--\eqref{eq:center}. Conversely equality of groups gives equality of all their invariant spaces, in particular the displayed ones.
+\end{proof}
+
+\begin{corollary}\label{cor:tate}
+If the Tate conjecture in codimension two holds for $A^4$ over every finite extension of $K$ (equivalently for potential Tate classes), then Mumford--Tate equality holds at $\ell$. It already suffices that $T_H$ is in the $k$-span of algebraic cycle classes on $A^4_{\bar K}$.
+\end{corollary}
+\begin{proof}
+Algebraic cycle classes are Hodge classes under Betti--\'{e}tale comparison. Apply Theorem~\ref{thm:four}. No algebraicity of all Hodge classes is required for this direction.
+\end{proof}
+
+\section{Separating the square from the quartic}\label{sec:sym}
+Put $E=(V^*)^{\otimes4}\otimes k(\chi^2)$ and let $D$ be the subspace of tensors invariant under permutations $(12),(34),(13)(24)$ of the four slots. It is precisely the space $\Sym^2(\Sym^2 V^*)\otimes k(\chi^2)$ containing $T_H$. Define the equivariant operators
+\[
+ s=\frac1{24}\sum_{\sigma\in S_4}\sigma,\qquad
+ a=\frac14(1-(13))(1-(24)).
+\]
+The first is full symmetrization. The second alternates separately in slots $1,3$ and $2,4$. Its image, with slots regrouped, is $\bigwedge^2 V^*\otimes\bigwedge^2 V^*\otimes k(\chi^2)$, the $(2,2)$ K\"unneth component on $A^2$.
+
+\begin{lemma}\label{lem:kernel}
+$\ker(a|_D)=\Sym^4(V^*)\otimes k(\chi^2)$. In particular $(a,s)$ is injective on $D$.
+\end{lemma}
+\begin{proof}
+For $T\in D$, the commuting transpositions $(13)$ and $(24)$ act with product fixing $T$. Hence $(13)T=(24)T$, and $aT=(T-(13)T)/2$. If $aT=0$, $T$ is fixed by $(13)$ as well as $(12)$ and $(34)$. These transpositions generate $S_4$, so $T=sT$. Conversely every fully symmetric tensor is killed by $a$. The kernel of $(a,s)$ is therefore zero.
+\end{proof}
+
+\begin{theorem}[Square plus symmetric quartic]\label{thm:two}
+For the groups arising from an abelian variety, Mumford--Tate equality at $\ell$ is equivalent to the conjunction
+\begin{align}
+\Tate^2_\ell(A^2)&=\Hdg^2(A^2)\otimes k,\label{eq:square}\\
+\left(\Sym^4 V^*\otimes k(\chi^2)\right)^H
+&=\left(\Sym^4 V^*\otimes k(\chi^2)\right)^G.\label{eq:quartic}
+\end{align}
+If \eqref{eq:square} holds, it suffices to compare the single symmetric tensor $sT_H$. In that case $T_H-sT_H$ is already $G$-invariant.
+\end{theorem}
+\begin{proof}
+Under \eqref{eq:square}, the $H$-fixed tensor $aT_H$ in the square component is $G$-fixed. Since $a$ kills fully symmetric tensors, for every $g\in G(\bar k)$ the difference
+\[
+ g(T_H-sT_H)-(T_H-sT_H)
+\]
+belongs to $D$ and is killed by both $a$ and $s$. It is zero by Lemma~\ref{lem:kernel}. If $sT_H$ also is $G$-invariant, so is $T_H$. Now apply Theorem~\ref{thm:rigidity}. The condition \eqref{eq:quartic} implies this single-tensor condition. Necessity is immediate if $H=G$. The argument over $\bar k$ implies invariance over $k$.
+\end{proof}
+
+This gives a more specific obstruction than general tensor-category reconstruction. The missing symmetric quartic is a subspace of the $(1,1,1,1)$ component on $A^4$, not an additional cohomology theory. If the comparison on $A^2$ is known, no other component of the Lie projector requires comparison. In fact the proof uses only the $(2,2)$ K\"unneth component, as exploited in the next section.
+
+\section{Isotypic splitting and simple-ideal support}\label{sec:split}
+We now improve the square hypothesis: it suffices to compare just the $(2,2)$ K\"unneth component. Via the polarization this is precisely
+\begin{equation}\label{eq:wedgecomm}
+ \End_H(\bigwedge^2 V)=\End_G(\bigwedge^2 V).
+\end{equation}
+Indeed $\bigwedge^2 V^*\otimes\bigwedge^2 V^*\otimes k(\chi^2)$ is equivariantly isomorphic to $\End_k(\bigwedge^2 V)$. All equalities of commutants are preserved by scalar extension; their dimensions suffice because $H\subseteq G$. No equality on the other K\"unneth components is required below.
+
+Work over $\bar k$ for the rest of this section, suppressing scalar extension from the notation. By complete reducibility write
+\[
+ V=\bigoplus_{i\in I} W_i\otimes M_i,\qquad m_i=\dim M_i,
+\]
+where the $W_i$ are pairwise nonisomorphic irreducible $G$-modules and the multiplicity spaces $M_i$ are trivial modules. Equality of first commutants in \eqref{eq:hyp} implies that the restrictions of the $W_i$ to $H$ remain irreducible and pairwise nonisomorphic. To see this, choose copies of the $W_i$ and use the corresponding diagonal idempotents in the common commutant. An extra endomorphism or intertwiner between copies would extend by zero to an extra endomorphism of $V$. Schur's lemma and semisimplicity exclude both possibilities. Thus this is simultaneously an $H$- and $G$-isotypic decomposition.
+
+The polarization defines an involution $i\mapsto i^\vee$ by $W_{i^\vee}\simeq W_i^*\otimes k(\chi)$; the paired multiplicities agree. Call an index \emph{exceptional} if $i=i^\vee$ and $m_i=1$. For such an index the restriction of $\psi$ to its unique summand $W_i$ is nondegenerate alternating. Set $B_i=\End(W_i)$ with conjugation action, and set
+\[
+ \mathcal B=\End_{\End_H(V)}(V)=\bigoplus_i B_i,
+\]
+where $B_i$ acts identically on the multiplicity space. This double-centralizer description follows directly from the full matrix algebra on each $M_i$. In particular $\fs\subseteq\mathcal B$. Regard $C_H$ as a tensor in $\Sym^2\mathcal B$ and write $C_{ij}$ for its component in $B_i\otimes B_j$ (with ordered indices, without a factor of two).
+
+\begin{lemma}[Block descent]\label{lem:block}
+Assume \eqref{eq:wedgecomm}. Every $C_{ij}$ with $i\ne j$ is $G$-fixed. So is $C_{ii}$ for every nonexceptional index. For an exceptional index, $C_{ii}\in\Sym^2\fsp(W_i)$, and the crossed alternating projection of its image under \eqref{eq:sp} is $G$-fixed.
+\end{lemma}
+\begin{proof}
+If $X$ is a $G$-direct summand of $\bigwedge^2 V$, then every $H$-equivariant endomorphism of $X$ extends by zero on a $G$-invariant complement. Equation \eqref{eq:wedgecomm} implies that this extension, hence the original endomorphism, is $G$-equivariant. For $i\ne j$, the module $W_i\otimes W_j$ occurs as such a summand, by exterior multiplication of distinct chosen copies. Since $B_i\otimes B_j=\End(W_i\otimes W_j)$ equivariantly, the first assertion follows. When $m_i\ge2$, the same argument with two distinct copies proves the assertion for $C_{ii}$. When $i\ne i^\vee$, use the summand $W_i\otimes W_{i^\vee}$ instead: dual transpose supplies an equivariant linear identification $B_i\simeq B_{i^\vee}$, so it detects all $H$-fixed tensors in $B_i\otimes B_i$. The twists disappear in the conjugation actions. These arguments cover every nonexceptional index.
+
+For an exceptional index the restriction of the derived action belongs to $\fsp(W_i)$, so the tensor assertion follows. The summand $\bigwedge^2 W_i\subseteq\bigwedge^2 V$ has equal commutants by the first argument. Under the restricted polarization this gives precisely the desired invariance of the crossed alternating projection, by Section~\ref{sec:sym}.
+\end{proof}
+
+There is a further refinement that detects simple ideals even on exceptional blocks. Decompose $\fs=\bigoplus_\alpha\fs_\alpha$ into simple ideals and let $C^\alpha$ be the inverse of $B|_{\fs_\alpha}$ viewed in $\mathcal B^{\otimes2}$. The trace-orthogonality in Lemma~\ref{lem:trace} yields $C_H=\sum_\alpha C^\alpha$. Write $\rho_i$ for the restriction of the Lie action to $W_i$ and define its support
+\[
+ S_\alpha=\{i\in I:\rho_i(\fs_\alpha)\ne0\}.
+\]
+It is nonempty by faithfulness. Call $\alpha$ \emph{private exceptional} if $S_\alpha=\{i\}$ for an exceptional index $i$. All other ideals will be called visible. These terms describe only the given representations, not an additional arithmetic hypothesis.
+
+\begin{theorem}[Localization of the remaining obstruction]\label{thm:local}
+Assume \eqref{eq:hyp} and \eqref{eq:wedgecomm}. Every visible ideal $\fs_\alpha$ is normalized by $G$, and $C^\alpha$ is $G$-fixed. For each exceptional index $i$ set
+\[
+ R_i=\sum_{\alpha:S_\alpha=\{i\}} C^\alpha_{ii}\in\Sym^2\fsp(W_i).
+\]
+Then $H=G$ if and only if all the symmetric quartics
+\begin{equation}\label{eq:residual}
+ sT(R_i)\in\Sym^4(W_i^*)\otimes k(\chi^2)
+\end{equation}
+are $G$-fixed, where $T$ denotes the tensor square of the restricted map \eqref{eq:sp}. In particular, if no private exceptional simple ideal occurs, the $(2,2)$ comparison alone forces $H=G$.
+\end{theorem}
+\begin{proof}
+For any fixed $i,j$ consider $C_{ij}$ as a map $B_j^*\to B_i$ by contraction. Its image is
+\begin{equation}\label{eq:im}
+ \bigoplus_{\alpha:i,j\in S_\alpha}\rho_i(\fs_\alpha).
+\end{equation}
+Here each nonzero representation of a simple Lie ideal is injective, and the images of distinct active ideals form a direct sum: they commute, are simple and have zero center. More explicitly the kernel of the sum representation on the direct sum of active ideals is an ideal with zero intersection with every simple factor, so is zero. Consequently the dual of the restriction to the active ideals in $B_j$ is surjective onto their full dual, and contraction with the nondegenerate inverse forms gives exactly \eqref{eq:im}. The same reasoning holds when $i=j$.
+
+If $C_{ij}$ is $G$-fixed, this image is a $G$-stable Lie subalgebra. As $G$ is connected, its conjugation action cannot permute its finitely many simple ideals nontrivially. Hence each image ideal in \eqref{eq:im} is $G$-stable. For a visible $\alpha$ with at least two support indices, apply this argument to each $i\in S_\alpha$ using another $j\in S_\alpha$, since all off-diagonal blocks are invariant by Lemma~\ref{lem:block}. For a visible ideal with singleton support $\{i\}$, the index is nonexceptional and we apply it to $C_{ii}$. We have proved that for every visible $\alpha$ each active image $\rho_i(\fs_\alpha)$ is $G$-stable.
+
+The trace form on $B_i$ is nondegenerate and its restriction to each active simple image is nondegenerate by the cocharacter argument of Lemma~\ref{lem:trace} applied to the corresponding faithful Lie action. Distinct active simple images are trace-orthogonal. Thus trace-orthogonal projection onto a visible image is $G$-equivariant. Applying such projections on the two sides of an invariant off-diagonal $C_{ij}$ extracts exactly $C^\alpha_{ij}$, proving its invariance. For a diagonal block $C^\alpha_{ii}$, the pushforward of the global trace form on $\fs_\alpha$ is a nonzero multiple of the Killing form on $\rho_i(\fs_\alpha)$, because that algebra is simple. Its inverse tensor is fixed by every automorphism of the image Lie algebra, in particular by conjugation by $G$. This proves diagonal invariance as well. Blocks outside the support vanish, so $C^\alpha$ is fixed. Its contraction image in $\mathcal B$ is the actual embedded ideal $\fs_\alpha$, proving normalization, including the compatibility of its images on different blocks.
+
+Subtract all visible tensors from $C_H$. Each remaining tensor is supported on a single exceptional block, and their sum is precisely the sum of the $R_i$. On each such block Lemma~\ref{lem:block} shows that $aT(R_i)$ is fixed, since the visible components are already fixed. If \eqref{eq:residual} is fixed, injectivity of $(a,s)$ in Lemma~\ref{lem:kernel} forces $T(R_i)$, hence $R_i$, to be fixed. Now $C_H$ is fixed and Theorem~\ref{thm:rigidity} proves equality. Conversely if $H=G$, connectedness implies that every simple ideal and its inverse trace tensor are $G$-stable, so the residual quartics are fixed. This proves the equivalence.
+\end{proof}
+
+\begin{corollary}[Albert-type restriction]\label{cor:albert}
+For an abelian variety, the only possible private exceptional supports are constituents belonging to multiplicity-one geometric simple isogeny factors of Albert type I (with the standard Albert classification; see \cite{Mumford}). In particular, if there are no such factors, equality of the $(2,2)$ K\"unneth spaces of potential Tate and Hodge classes on $A^2$ suffices for Mumford--Tate equality.
+\end{corollary}
+\begin{proof}
+Over $\bar K$, write $A\sim\prod_\nu A_\nu^{n_\nu}$ for distinct simple isogeny factors and let $D_\nu=\End^0(A_\nu)$ have center $E_\nu$ and degree $d_\nu=\sqrt{[D_\nu:E_\nu]}$. The endomorphism algebra is $\prod_\nu M_{n_\nu}(D_\nu)$. Over $\bar k$ it splits into matrix algebras of size $n_\nu d_\nu$, one for each embedding of $E_\nu$. By \eqref{eq:endo} these sizes are exactly the multiplicities $m_i$. In types II and III the degree $d_\nu$ is two, excluding exceptional indices. In type IV the positive Rosati involution acts on the CM center by complex conjugation, so the polarization pairs distinct embeddings, hence $i^\vee\ne i$. In type I the division algebra is a totally real field and $d_\nu=1$; only $n_\nu=1$ remains possible. Now apply Theorem~\ref{thm:local}.
+\end{proof}
+
+All decompositions in this section are over $\bar k$. Field automorphisms permute the isotypic indices and simple ideals. The invariance assertions for all of them together imply the corresponding assertion for the original $k$-tensor by faithful scalar extension. No assertion is made that an individual summand has a rational Betti model. This distinction is important: equal commutants do not independently imply Hodge descent of the residual quartics. In particular Corollary~\ref{cor:albert} is conditional on the stated cohomological comparison, not a new unconditional theorem for all varieties of types II--IV.
+
+\section{A sharp abstract example in dimension twenty}\label{sec:example}
+Let $k$ now be any characteristic-zero field, let $U=k^6$ and fix $0\ne\Omega\in\bigwedge^6 U$. Set
+\[
+ V=\bigwedge^3 U,\qquad \psi(v,w)\Omega=v\wedge w,
+ \qquad H=\operatorname{im}(\GL(U)\xrightarrow{\wedge^3}\GL(V)),\quad
+ G=\GSp(V,\psi).
+\]
+Here image means the algebraic-group image. The form is alternating by odd degree and nondegenerate by the exterior pairing. On $H$ the multiplier pulls back to $\det_U$. For a group $J$ equal to $G$ or $H$, and any $m\geq1$, define the abstract cohomological invariant space
+\[
+ D_m(J)=\left(\bigwedge^4(V^*\otimes k^m)\otimes k(\chi^2)\right)^J,
+\]
+with $J$ acting trivially on $k^m$. No abelian variety is assumed in this definition.
+
+\begin{theorem}[Optimality within the abstract constraints]\label{thm:sharp}
+The inclusion $H\subsetneq G$ has equal centralizers and equal connected centers, and both groups are generated over $\bar k$ by conjugates of a cocharacter with weights $0,1$ of multiplicity ten each. Nevertheless,
+\begin{equation}\label{eq:defect}
+\dim_k D_m(H)-\dim_k D_m(G)=\binom m4
+\qquad(m\geq 1),
+\end{equation}
+where the binomial is zero for $m<4$. The quotient of their invariant spaces in $(V^*)^{\otimes4}\otimes k(\chi^2)$ is a single fully symmetric quartic line.
+\end{theorem}
+\begin{proof}
+All calculations commute with extension of scalars; for the group arguments use $\bar k$. The exterior cube is irreducible for $\GL_6$ and $\SL_6$. The kernel of the exterior cube has dimension zero: the derivative is injective on $\fsl_6$ by simplicity and nontriviality, and the scalar derivative acts by multiplication by three, with nonzero trace unless zero. Thus $H$ is connected reductive of dimension $36$, whereas $G$ has dimension $211$. The full scalar torus occurs in $H$ because scalars act by their cubes and the cube map is surjective as an algebraic-group morphism onto $\Gm$. Schur's lemma and absolute irreducibility give $\End_H(V)=\End_G(V)=k$ and both centers have the same connected scalar torus.
+
+For $H$ use the image of $\operatorname{diag}(t,1,1,1,1,1)$ on $U$. Of the twenty exterior basis vectors, $\binom52=10$ contain the first coordinate and have weight one, and $\binom53=10$ have weight zero. Its multiplier is $t$. Its normal closure in $H_{\bar k}$ contains the derived group because the projection of this cocharacter to the almost simple adjoint group is nontrivial; the image in the one-dimensional abelianization is also nontrivial. Thus its conjugates generate $H_{\bar k}$. For $G$ use $\operatorname{diag}(tI_{10},I_{10})$ in a symplectic basis; the same argument using the simple adjoint symplectic group applies. These are balanced weight-$\{0,1\}$ cocharacters as in Pink's necessary conditions \cite{Pink}.
+
+Write $I_J=((V^*)^{\otimes4}\otimes k(\chi^2))^J$. The polarization identifies $I_J$ with $\End_J(V\otimes V)$ as a vector space, by replacing two dual factors with $V\otimes k(\chi^{-1})$. By the exterior Pieri rule \cite{Fulton},
+\begin{equation}\label{eq:pieri}
+ (\bigwedge^3 U)\otimes (\bigwedge^3 U)
+ \simeq\bigoplus_{j=0}^{3}\mathbb S_{(2^j,1^{6-2j})}U.
+\end{equation}
+Indeed one adds a vertical strip of size three to the column $(1,1,1)$: $j$ of its rows acquire a second box and $3-j$ new rows are created. These are the four distinct partitions, each with multiplicity one. All have at most six rows. Since the image representation has the same commutant as the original $\GL(U)$ action, Schur's lemma gives $\dim I_H=4$.
+
+The three products of pairings
+\[
+ \psi(v_1,v_2)\psi(v_3,v_4),\quad
+ \psi(v_1,v_3)\psi(v_2,v_4),\quad
+ \psi(v_1,v_4)\psi(v_2,v_3)
+\]
+are independent elements of $I_G$ with the multiplier twist understood. To isolate any one of them, place two independent symplectic pairs in the corresponding slots; all cross-pairings vanish. Each product vanishes when all four arguments coincide.
+
+For $v\in\bigwedge^3 U$ define $K_v\in\End(U^*)$ by
+\begin{equation}\label{eq:hitchin}
+ \iota_{K_v(x)}\Omega=(\iota_x v)\wedge v\qquad(x\in U^*),\qquad
+ q(v)=\frac16\tr(K_v^2).
+\end{equation}
+Here $\iota_x$ is contraction by a covector. This is the classical quartic of Hitchin \cite[\S2--3]{Hitchin}. For $u\in\GL(U)$, naturality of contraction gives
+\[
+ K_{uv}=\det(u)(u^*)^{-1}K_v u^*,\qquad
+ q(uv)=\det(u)^2 q(v),
+\]
+where $u^*$ denotes the transpose action on covectors and $uv$ denotes $\bigwedge^3u(v)$. Therefore polarization of $q$ is in $(\Sym^4 V^*\otimes k(\chi^2))^H$. In a basis $e_1,\dots,e_6$ of volume $\Omega$, put $v_0=e_{123}+e_{456}$, with $e_{ijk}=e_i\wedge e_j\wedge e_k$. Direct contraction gives $K_{v_0}=\operatorname{diag}(1,1,1,-1,-1,-1)$ in the dual basis, since contraction of the second summand of $v_0$ gives the opposite sign in the volume. Thus $q(v_0)=1$. This quartic is not a linear combination of the three pairings, because their diagonal values vanish.
+
+On the other hand $q$ cannot be invariant under $G$ with the indicated twist: restricting to $\Sp(V,\psi)$ removes the twist, and the symplectic group acts transitively on nonzero vectors (extend a given vector to a symplectic basis). A homogeneous positive-degree invariant polynomial must then be zero. Since $I_G\subset I_H$ and the latter has dimension four, we have, as $S_4$-representations,
+\begin{equation}\label{eq:split}
+ I_H=I_G\oplus kq,\qquad \dim I_G=3,
+\end{equation}
+where $q$ denotes the symmetric polarization, and $S_4$ acts trivially on its line.
+
+Finally, the exterior fourth power is the image of the simultaneous alternating idempotent on $(V^*)^{\otimes4}\otimes(k^m)^{\otimes4}$. Since this idempotent commutes with $J$ and the multiplicity space has trivial $J$ action, $D_m(J)$ is the sign-isotypic subspace (the space on which every permutation acts by its sign) of $I_J\otimes(k^m)^{\otimes4}$ for the diagonal slot action. Equation \eqref{eq:split} shows that the additional part for $H$ is exactly $kq\otimes\bigwedge^4 k^m$. Its dimension is $\binom m4$. This proves \eqref{eq:defect} over $k$ as well.
+\end{proof}
+
+\begin{proposition}[Normalization of the missing projector component]\label{prop:normalization}
+In Theorem~\ref{thm:sharp}, identify the symmetrized tensor $sT_H$ with its diagonal quartic polynomial, using the chosen volume to identify the multiplier twist with $k$. Then $sT_H=q$ with the normalization in \eqref{eq:hitchin}.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:split} and transitivity of the symplectic group, the space of fully symmetric $H$-fixed twisted quartics is $kq$. Thus $sT_H$ is a multiple of $q$. To determine the scalar, let $d\rho:\fsl(U)\to\End(V)$ denote the derived exterior cube action. The trace pairing on $\fsl(U)$ pulled back from $V$ is
+\begin{equation}\label{eq:index}
+\tr_V(d\rho(X)d\rho(Y))=6\tr_U(XY).
+\end{equation}
+Both forms are invariant, hence proportional by simplicity (equivalently apply Schur's lemma to the adjoint representation). For diagonal traceless $X=\operatorname{diag}(x_i)$ and $Y=\operatorname{diag}(y_i)$, the left side is the sum of $(x_i+x_j+x_r)(y_i+y_j+y_r)$ over the twenty triples. An individual index occurs ten times and a pair of distinct indices four times, so tracelessness gives $6\sum_i x_i y_i$, proving \eqref{eq:index}.
+
+Let $D_0=\operatorname{diag}(1,1,1,-1,-1,-1)$ on $U$. At $v_0=e_{123}+e_{456}$ the functional
+\[
+ X\longmapsto \psi(d\rho(X)v_0,v_0)
+\]
+is $\tr_U(D_0X)$: for diagonal $X$ it is twice the sum of the first three entries, and off-diagonal matrix units have zero value by the wedge pairing. With respect to the form \eqref{eq:index}, its dual vector is $D_0/6$. The definition of the trace-dual tensor $C_H$ and the map \eqref{eq:sp} therefore give
+\[
+ (sT_H)(v_0,v_0,v_0,v_0)
+ =6\tr_U((D_0/6)^2)=1.
+\]
+Symmetrization does not change diagonal evaluation. As $q(v_0)=1$, the multiple is one. Polarization in characteristic zero recovers the entire symmetric tensor from the diagonal polynomial.
+\end{proof}
+
+\section{Realization of the two Hodge groups}\label{sec:real}
+The split exterior cube over $k$ in Section~\ref{sec:example} does not by itself define a polarizable weight-one rational Hodge structure. A unitary rational form remedies this issue. We give an existence argument over number fields, not an explicit equation for a tenfold.
+
+\begin{proposition}\label{prop:real}
+There exist abelian tenfolds $A_1,A_2$ over number fields with geometric endomorphism ring $\mathbb Z$, whose Mumford--Tate groups, after a rational symplectic identification of their first homologies and extension to $\overline{\Q}$, form the proper exterior-cube inclusion of Theorem~\ref{thm:sharp}. Both tenfolds may be chosen to satisfy the Mumford--Tate conjecture. Their codimension-two Hodge spaces on the first three powers coincide under this identification, whereas the dimension difference on $m$ powers is $\binom m4$ (the larger invariant space belongs to $A_1$ with the smaller group).
+\end{proposition}
+\begin{proof}
+Take $F=\Q(i)$, $U=F^6$, and the Hermitian form $h$ with diagonal $(1,-1,-1,-1,-1,-1)$, linear in its first variable. Let $L=\bigwedge^3_F U$, let $h_3$ be the induced Hermitian form and define $b$ by wedge product relative to $\Omega=e_{123456}$. Define the antilinear map $j$ by
+\[
+ b(x,jy)=h_3(x,y).
+\]
+For a basis triple $I$, let $s_I$ be the product of its three diagonal signs and let $\eta_I$ be the sign in $e_I\wedge e_{I^c}=\eta_I\Omega$. Then $j(e_I)=s_I\eta_I e_{I^c}$. As $s_Is_{I^c}=-1$ and $\eta_{I^c}=-\eta_I$, we have $j^2=1$. On complementary triples, and hence on all vectors by sesquilinearity,
+\[
+ b(jx,jy)=-\overline{b(x,y)}.
+\]
+By quadratic Galois descent the fixed space $V_0=L^{j=1}$ has dimension twenty over $\Q$, with $V_0\otimes_\Q F=L$. The form $\psi_0=i b|_{V_0}$ has rational values, is alternating and nondegenerate. The special unitary group $\mathrm{SU}(h)$ preserves $b$ and $h_3$, hence commutes with $j$ and acts on $V_0$ over $\Q$. Set
+\[
+ M=\Gm\cdot\operatorname{im}(\mathrm{SU}(h)\longrightarrow\GL(V_0))
+ \subseteq\GSp(V_0,\psi_0).
+\]
+Over $F$ its representation is the exterior cube of $\SL_6$ together with scalar matrices, which is the algebraic image of $\GL_6$ in Section~\ref{sec:example}.
+
+Over $\mathbb R$, identify $V_{0,\mathbb R}$ with the real fixed space of $j$ on $L\otimes_F\mathbb C$. Let $L_+$ be spanned by triples containing index 1 and $L_-$ by triples not containing it. The map $j$ exchanges them and $h_3$ is positive definite on $L_+$. Define $h_0:\operatorname{Res}_{\mathbb C/\mathbb R}\Gm\to M_\mathbb R$ to act by $z$ on $L_+$ and $\bar z$ on $L_-$. It is compatible with the real structure. To see that its complexification factors through $M$, a matrix $\operatorname{diag}(a,b,b,b,b,b)$ on $U$ acts with eigenvalues $ab^2,b^3$ on these two spaces; all pairs of nonzero scalars occur over $\mathbb C$. Thus the algebraic map with those two eigenspaces factors through the closed subgroup $M_\mathbb C$, and descends over $\mathbb R$. For $x=u+j(u)$ with $u\in L_+$ and $J=h_0(i)$,
+\[
+ \psi_0(x,Jx)=2h_3(u,u)>0\quad(x\ne0).
+\]
+This supplies the polarized complex structure on weight $-1$ homology. In the usual homology convention $h_0(z)$ acts by $z,\bar z$ on the types $(-1,0),(0,-1)$; the weight morphism is the rational scalar torus. An integral lattice after scaling the form gives a polarized abelian variety over $\mathbb C$ by the Riemann bilinear relations.
+
+For number-field existence, use the Shimura datum $(M,X)$ with $X$ the $M(\mathbb R)$-conjugacy class of $h_0$. Here are the relevant axioms: on the adjoint Lie algebra the complexified $h_0$ has only the types $(-1,1),(0,0),(1,-1)$, as is seen from the action of the diagonal matrix on $\fsl_6$; conjugation by $h_0(i)$ induces the Cartan involution of the real unitary group of signature $(1,5)$, namely conjugation by the sign matrix distinguishing its first coordinate. The adjoint group is $\Q$-simple and the projection of $h_0$ to it is nontrivial. The weight is rational. The polarization already checked embeds the datum into the Siegel datum (choose the corresponding component). The generic Mumford--Tate group on $X$ is $M$: the rational algebraic subgroup generated by all conjugates of $h_0$ contains the scalars and, by nontriviality on the simple adjoint group and real conjugation, the derived group. More precisely its real scalar extension contains the connected real group generated by these conjugates, whose Lie algebra contains the simple real derived Lie algebra; equality follows. The usual countability argument for proper rational subgroups then gives generic Mumford--Tate group $M$.
+
+At sufficiently small level the Shimura variety has a canonical model over its reflex number field, and the morphism to the Siegel variety pulls back a polarized abelian scheme. By the existence of closed $\ell$-Galois-generic points over a Hilbertian field and their Hodge genericity (\cite[3.3.1.1, 6.2.1]{CadoretKret}, applied to the canonical model and its Shimura representation), there is a closed point with Mumford--Tate group $M$. Its residue field is a number field, so it gives $A_1$. The same argument on the Siegel datum with generic group $\GSp_{20}$ gives $A_2$, chosen adelically Galois-generic by \cite[Theorem A]{CadoretKret}. Both have geometric endomorphism algebra $\Q$ by absolute irreducibility of the respective representations, hence geometric endomorphism ring $\mathbb Z$.
+
+For $A_1$, Pink's Theorem 5.15 \cite{Pink} applies to the derived type $A_5$ and proves Mumford--Tate equality at every prime. For the chosen $A_2$, its adelic Galois genericity implies that its connected monodromy contains the full derived symplectic group at every prime by density of the geometric Shimura monodromy, and the cyclotomic multiplier supplies the central dimension. Thus it satisfies the conjecture at every prime. Choose rational symplectic identifications of the first homologies (with rationally scaled polarizations if needed); at the small group, the representation splits over $F$ and has the stated exterior-cube form. The larger group is the full symplectic similitude group on the common rational space, irrespective of that identification. The invariants on powers are exactly the rational Hodge spaces. Theorem~\ref{thm:sharp}, by extension of scalars and inclusion, now gives the claimed equality for $m\le3$ and dimension difference for all $m$.
+\end{proof}
+
+Thus the representation really does occur for number-field abelian varieties, including as their connected monodromy (over split primes of $F$ the original split form is obtained). It is the inclusion as two different groups attached to \emph{one and the same} abelian variety that is not realized. The construction uses standard Shimura theory and does not claim a new classification or a new unconditional arithmetic case.
+
+\begin{proposition}[Exterior-cube overgroup dichotomy]\label{prop:max}
+Over an algebraically closed field of characteristic zero, the exterior-cube subgroup in Theorem~\ref{thm:sharp} is maximal among proper connected subgroups of $\GSp_{20}$ containing it. For an actual abelian tenfold with connected monodromy of this representation type, the Mumford--Tate group is either the same subgroup or the full symplectic similitude group. These alternatives are distinguished exactly by whether the Hitchin quartic is Hodge under comparison.
+\end{proposition}
+\begin{proof}
+The symplectic Lie algebra is the symmetric square of the exterior cube as an $\SL_6$-module. By \eqref{eq:pieri}, the four irreducible summands in the full tensor square are distinct. The adjoint module of dimension 35 embeds in the symmetric square, as does the highest-weight summand with highest weight $2\omega_3$ (the square of a highest-weight vector). The latter has dimension 175 by the Weyl dimension formula, $\prod_{i=1}^3\prod_{j=4}^6(j-i+2)/(j-i)=175$. Their dimensions sum to 210, the dimension of the symmetric square. Hence the quotient of the symplectic Lie algebra by the exterior-cube derived algebra is irreducible for that derived subgroup. The Lie algebra of any connected overgroup, containing scalars and the smaller Lie algebra, must have quotient zero or the full quotient. Equality of dimension yields equality of connected groups in either case. For the arithmetic assertion use Deligne's inclusion, extend scalars, and apply this dichotomy. The nonzero quartic is fixed by the small group but not the full symplectic group, as shown in Section~\ref{sec:example}; invariance over the algebraic closure detects membership in the Hodge span. In this last assertion the quartic means its invariant line with the indicated Tate twist, not an arbitrarily chosen rational normalization.
+\end{proof}
+
+\section{Descent audit, priority, and the remaining arithmetic gap}\label{sec:scope}
+\paragraph{What descent would suffice.} Suppose the embedded derived Lie algebra $\fs\subseteq\End(V)$ descends to a rational subspace $\fs_B\subseteq\End(V_B)$ under Betti--\'{e}tale comparison. The trace form on $\fs_B$ is then nondegenerate by scalar extension, and its inverse defines a rational Betti projector tensor $C_B$. Conversely, rational descent of $C_H$ gives rational descent of its contraction image $\fs$. Under either descent hypothesis, $C_H$ is $G$-fixed if and only if $\fs_B\otimes\mathbb R$ is preserved by the actual real Hodge morphism: the trace form is preserved by conjugation, so stability of the subspace implies invariance of the rational projector under that morphism, hence under its rational algebraic envelope $\MT(A)$. The converse is immediate. Thus rational coefficient descent alone is not Hodge descent.
+
+For instance, transport the rational subgroup $M$ and its projector of Section~\ref{sec:real} to the rational first homology of $A_2$ with full symplectic Mumford--Tate group. This gives a rational projector with the balanced weak-cocharacter and commutant properties, but it is not Hodge. Its being non-Hodge follows either from Theorem~\ref{thm:rigidity} or from its nonzero symmetric quartic. This is a test against a purely rational linear-algebra descent argument, not a counterexample involving a potential Tate class of $A_2$. In particular, the existence of a conjugate cocharacter with the Hodge weights does not mean the actual Hodge morphism normalizes the subspace.
+
+The same distinction applies to de Rham descent. For a potentially Galois-invariant tensor, extend the field of definition until it is invariant. At a place above $\ell$ the de Rham comparison gives an invariant de Rham tensor in filtration degree zero after the weight-zero twist. If there were a single algebraic de Rham tensor over a number field, matching this local tensor and matching a rational Betti tensor under complex comparison, it would suffice: membership in the algebraic filtration can be checked after a faithful field extension, and a rational weight-zero Betti tensor in $F^0$ lies in $F^0\cap\overline{F^0}=H^{0,0}$. The unresolved hypothesis is precisely such compatible comparison of the tensors; local de Rham invariance does not establish it. No use of a conjectural absolute Tate or period comparison is hidden in the proofs above.
+
+\paragraph{Established overlap and limits of priority.} The Lie-algebra detection mechanism is classical. Larsen's fourth-moment alternative, as presented and proved in \cite[Theorem 1.1 and its proof]{GuralnickTiep}, uses the adjoint module of a classical group to force equality from the commutant of the second tensor power. In particular the full symplectic special case of Theorem~\ref{thm:four} is an instance of this established mechanism after accounting for the central scalars and the twist. The general reductive-group version here adds the endomorphism and center argument to the same mechanism. It should be treated as a direct formulation in the cohomology of abelian varieties, not a new fourth-moment principle. Likewise the exterior cube, its invariant quartic, and the exceptional dimension ten were known (\cite{Hitchin,Pink}); the explicit invariant-defect calculation is a consequence of their classical representation theory. Pink already settles the small Mumford--Tate type in Proposition~\ref{prop:real}. Publishing those known ingredients alone as novel would be misleading.
+
+The distinct extension proved in this revision is Theorem~\ref{thm:local}, which uses only the exterior-square commutant comparison and locates all possible residual tensors on private simple ideals in multiplicity-one self-dual constituents. Its proof does not require absolute irreducibility of $V$, nor a split endomorphism algebra over the original field. Corollary~\ref{cor:albert} makes this localization explicit for Albert types. The construction in Section~\ref{sec:real} strengthens the sharpness interpretation to two actual abelian varieties; it is an application of established Shimura-theoretic existence and not a claimed new family in the classification. A targeted search did not identify the precise simple-ideal support criterion in the sources inspected; this is not a literature-wide priority certification. The appropriate status of this note is a conditional structural reduction with self-contained linear-algebra proofs, pending expert and priority review.
+
+\paragraph{Current literature and exact gap.} The public sponsor register was rechecked on 12 December 2026 and does not record a solution claim for this problem. Chen's December 2026 manuscript \cite{Chen} assumes the Mumford--Tate conjecture in deriving an Ogus-type conclusion, not the reverse implication needed here. The known exception at dimension ten in Pink's Theorem 5.14 and the bad-reduction exception $(g,s)=(10,6)$ in Gajda--Hindry \cite{GajdaHindry} motivate the exterior-cube benchmark; neither proves the missing comparison in general. Tang--Zou (August 2026) explicitly distinguish their hyper-K\"ahler result from the open abelian case \cite{TangZou}; the November 2026 Broe--Jiang preprint concerns the remaining positive-characteristic fourfold cases \cite{BroeJiang}, not a general number-field Mumford--Tate proof. No general proof was located in the targeted search.
+
+The exact arithmetic gap now has two stages: prove the $(2,2)$ comparison \eqref{eq:wedgecomm} for actual abelian varieties, and prove the Hodge invariance of the finitely many residual quartics \eqref{eq:residual}. If the first stage holds, every derived ideal with support on two or more distinct isotypic constituents is already normal in the Mumford--Tate group, and so is every ideal acting only on a nonexceptional constituent. Only singleton supports on multiplicity-one type I factors can require the second stage. The first stage is itself an open comparison in general, not a consequence of Faltings' first-degree endomorphism theorem. In the absolutely irreducible exterior-cube benchmark the entire residual tensor is the explicit Hitchin quartic; Proposition~\ref{prop:max} identifies exactly the alternative to be ruled out. Neither the projector nor its quartic has been shown to be algebraic or Hodge for that putative mismatch. The best next attack is arithmetic control of the $(2,2)$ comparison, followed, for the remaining factors, by comparison-compatible descent of the rational quartic or an arithmetic exclusion of the smaller group when the Hodge group is larger. Mere formal-character or coefficient descent cannot substitute for this.
+
+\paragraph{AI assistance disclosure.} This research note and its revision were substantially AI-generated using ChatGPT (GPT-6.2) in normal Chat. The AI performed the literature searches, formulated and critically rechecked the projector and isotypic-support arguments, developed the unitary realization argument, and drafted, revised and typeset the text. The contact addresses are supplied by the requesting user; they are not an assertion of human authorship, institutional affiliation, endorsement or independent review. No independent human verification is claimed. No external submission, posting, or contact was made. No code or software was downloaded or installed for the research.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{MathDB} MathDB, \emph{Mumford--Tate conjecture for abelian varieties}, problem \#332879. \url{https://mathdb.com/p/332879/the-mumford-tate-conjecture-for-abelian-varieties}.
+\bibitem{Sponsor} The Justin Sun Prize, \emph{MathDB cooperation pilot}, JSP-001048. \url{https://github.com/TheJustinSunPrize/awards/blob/main/problems/mathdb-pilot.md}.
+\bibitem{Deligne} P. Deligne, \emph{Hodge cycles on abelian varieties}, in Hodge Cycles, Motives, and Shimura Varieties, LNM 900, Springer, 1982, pp. 9--100.
+\bibitem{Faltings} G. Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), 349--366. \href{https://doi.org/10.1007/BF01388432}{doi:10.1007/BF01388432}.
+\bibitem{Pink} R. Pink, \emph{$\ell$-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture}, J. Reine Angew. Math. \textbf{495} (1998), 187--237. \href{https://doi.org/10.1515/crll.1998.018}{doi:10.1515/crll.1998.018}. Author's preprint: \url{https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf}.
+\bibitem{Vasiu} A. Vasiu, \emph{Some cases of the Mumford--Tate conjecture and Shimura varieties}, Indiana Univ. Math. J. \textbf{57} (2008), 1--75. \href{https://arxiv.org/abs/math/0212066}{arXiv:math/0212066}.
+\bibitem{Commelin} J. Commelin, \emph{The Mumford--Tate conjecture for products of abelian varieties}, Algebraic Geometry \textbf{6} (2019), 650--677. \href{https://doi.org/10.14231/AG-2019-028}{doi:10.14231/AG-2019-028}; \href{https://arxiv.org/abs/1804.06840}{arXiv:1804.06840} (center lemma, numbered 4.13 in the HTML preprint and 4.18 in the published version).
+\bibitem{Mumford} D. Mumford, \emph{Abelian Varieties}, Tata Institute of Fundamental Research Studies in Mathematics 5, Oxford University Press, 1970 (endomorphism algebras and the Rosati involution).
+\bibitem{Fulton} W. Fulton, \emph{Young Tableaux: With Applications to Representation Theory and Geometry}, London Mathematical Society Student Texts 35, Cambridge University Press, 1997 (Pieri rule).
+\bibitem{Hitchin} N. Hitchin, \emph{The geometry of three-forms in six dimensions}, J. Differential Geom. \textbf{55} (2000), 547--576. Extended preprint \href{https://arxiv.org/abs/math/0010054}{arXiv:math/0010054}.
+\bibitem{GajdaHindry} W. Gajda and M. Hindry, \emph{Remarks on a theorem of Pink in presence of bad reduction}, preprint, 2023. \href{https://arxiv.org/abs/2307.10140}{arXiv:2307.10140}.
+\bibitem{GuralnickTiep} R. M. Guralnick and P. H. Tiep, \emph{Decompositions of small tensor powers and Larsen's conjecture}, Representation Theory \textbf{9} (2005), 138--208. \href{https://doi.org/10.1090/S1088-4165-05-00192-5}{doi:10.1090/S1088-4165-05-00192-5}; \href{https://arxiv.org/abs/math/0502080}{arXiv:math/0502080}.
+\bibitem{CadoretKret} A. Cadoret and A. Kret, \emph{Galois-generic points on Shimura varieties}, Algebra \& Number Theory \textbf{10} (2016), 1893--1934. \href{https://doi.org/10.2140/ant.2016.10.1893}{doi:10.2140/ant.2016.10.1893}. Theorem A and sections 3.3, 6.2--6.3 in the author's version. \url{https://webusers.imj-prg.fr/~anna.cadoret/GG.pdf}.
+\bibitem{Chen} S. Chen, \emph{The Mumford--Tate and Ogus conjectures}, preprint, 2 December 2026. \url{https://hexagonmath.org/2612.00182v1}.
+\bibitem{TangZou} Z. Tang and H. Zou, \emph{Monodromy rank and the semisimple Mumford--Tate conjecture for hyper-K\"ahler varieties}, manuscript, August 2026, especially Section 1.1. \url{https://www.math.uni-bielefeld.de/~hzou/papers/mthk/}.
+\bibitem{BroeJiang} M. Broe and R. Jiang, \emph{The Tate conjecture for abelian fourfolds}, preprint, 23 November 2026. \href{https://arxiv.org/abs/2611.30237}{arXiv:2611.30237}.
+\end{thebibliography}
+\end{document}
